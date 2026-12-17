@@ -1,0 +1,3 @@
+{{ with .File }}
+<a href="{{ site.Params.github_repo }}/edit/{{ site.Params.github_branch }}/content/{{ site.Language.Lang }}/{{ replace .Path "\\" "/" }}">Edit this page on GitHub</a>
+{{ end }}

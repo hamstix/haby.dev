@@ -1,0 +1,25 @@
+baseURL: https://haby.dev/
+title: Haby
+theme: "@docsy/theme"
+themesDir: node_modules
+defaultContentLanguage: en
+languages:
+  en:
+    label: English
+    contentDir: content/en
+menus:
+  main:
+    - {name: Docs, pageRef: /docs, weight: 10}
+    - {name: GitHub, url: "https://github.com/hamstix/haby", weight: 20}
+params:
+  description: Application configuration and resource management
+  github_repo: https://github.com/hamstix/haby.dev
+  github_branch: main
+  offlineSearch: true
+  ui:
+    navbar_logo: false
+    sidebar_menu_compact: true
+    showLightDarkModeMenu: true
+  docsy:
+    plugins:
+      mermaid: {enable: false}

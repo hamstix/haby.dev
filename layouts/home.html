@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="container py-5 my-5">
+  <div class="row align-items-center g-5">
+    <div class="col-lg-6">
+      <p class="fw-bold text-uppercase text-secondary">Haby · Open source alpha</p>
+      {{ .Content }}
+    </div>
+    <div class="col-lg-6">
+      <figure class="bg-body-tertiary p-4 rounded-4">
+        <figcaption class="mb-3 fw-semibold">One login, two components</figcaption>
+        {{ highlight (readFile "examples/application-with-configuration-slots.json") "json" "" }}
+      </figure>
+    </div>
+  </div>
+</section>
+{{ end }}

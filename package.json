@@ -1,0 +1,14 @@
+{
+  "name": "haby.dev",
+  "private": true,
+  "scripts": {
+    "dev": "hugo server --disableFastRender",
+    "build": "hugo --minify --panicOnWarning",
+    "check": "npm run build && node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "@docsy/theme": "0.18.1",
+    "hugo-extended": "0.166.0",
+    "sass-embedded": "1.106.1"
+  }
+}
