@@ -1,0 +1,7 @@
+{{- $pages := slice -}}
+{{- range .Pages.ByWeight -}}
+  {{- if or .IsPage .Content (partial "docs-children.html" .) -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages -}}

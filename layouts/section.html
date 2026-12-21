@@ -1,10 +1,14 @@
 {{ define "main" }}
-<article class="reading prose">
-  <header{{ if eq .Path "/docs" }} class="docs-intro"{{ end }}>
-    <div><h1>{{ .Title }}</h1>{{ .Content }}</div>
-    {{ if eq .Path "/docs" }}<img class="mascot" src="{{ "images/haby-reader.webp" | relURL }}" width="1200" height="800" alt="The Haby hamster reading a book in its habitat.">{{ end }}
-  </header>
-  {{ partial "children.html" . }}
-  <p class="edit-link">{{ partial "page-meta-links.html" . }}</p>
-</article>
+{{ if and (eq .Section "docs") (ne .Path "/docs") }}
+  {{ partial "docs-shell.html" (dict "page" . "section" true) }}
+{{ else }}
+  <article class="reading prose">
+    <header{{ if eq .Path "/docs" }} class="docs-intro"{{ end }}>
+      <div><h1>{{ .Title }}</h1>{{ .Content }}</div>
+      {{ if eq .Path "/docs" }}<img class="mascot" src="{{ "images/haby-reader.webp" | relURL }}" width="1200" height="800" alt="The Haby hamster reading a book in its habitat.">{{ end }}
+    </header>
+    {{ partial "children.html" . }}
+    <p class="edit-link">{{ partial "page-meta-links.html" . }}</p>
+  </article>
+{{ end }}
 {{ end }}
