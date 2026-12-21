@@ -2,14 +2,14 @@
 
 Help teams declare what an application needs, deploy it across environments and maintain each installation. The same model should make sense for an internal service, a SaaS application and software delivered to customers.
 
-**Status** — W1a is complete. W1b is next. Publication requires separate approval. See [TA-1](docs/adr/0001-hugo-templates.md) for the template and local search decisions. [Site issues](https://github.com/hamstix/haby.dev/issues) track individual changes.
+**Status** — W1a is complete. The [D1 follow-up](https://github.com/hamstix/haby.dev/issues/21) is in progress before W1b. Publication requires separate approval. See [TA-1](docs/adr/0001-hugo-templates.md) for the template and local search decisions. [Site issues](https://github.com/hamstix/haby.dev/issues) track individual changes.
 
 ## Decisions for the site
 
 - Build static English pages from Markdown in Git using Hugo and repository-owned templates. Use plain CSS and JavaScript with local fonts, icons and visual assets. Keep examples neutral and exclude private infrastructure, credentials and internal runbooks.
 - Use the approved dark B3 homepage with the A2 mark, A0 mascot, Manrope and JetBrains Mono. Lead with “Declare what your app needs.” Show one application in two environments and explain Hamster Habitat in “Why Haby?”.
 - Use design A for the documentation home. The reading mascot and first manifest lead into six reader goals, a four-step deployment path and quick reference links. Keep search in the header.
-- Use D1 for reference and technical reading, D2 for tutorials. Keep the current branch visible, highlight the article and separate the article outline from site navigation on desktop and mobile.
+- Use one D1 layout throughout documentation. Keep tutorial steps and interactive examples inside the article. Keep the current branch visible, highlight the article and separate the article outline from site navigation on desktop and mobile.
 - Follow IA-1. The docs home is level zero. Use up to four levels by default, with anchors for fields, methods and flags. Give each topic one canonical location. Preserve existing links when regrouping content.
 
 | Section | Reader goal |
@@ -43,6 +43,10 @@ Help teams declare what an application needs, deploy it across environments and 
 - [x] [#7](https://github.com/hamstix/haby.dev/issues/7) Independently verify the full path, local assets, keyboard access, contrast, reduced motion, narrow screens, long code and each exposed color mode. Exclude preview controls, empty sections and placeholder articles.
 
 The [accepted build](https://github.com/hamstix/haby.dev/actions/runs/50831235417) supports both entry points. Browser checks covered the first manifest, the Binding reference, search and return navigation at desktop and mobile widths in Edge and Chrome. Both use Chromium. Device testing and a live Haby deployment were outside this check.
+
+### W1a follow-up — Stable documentation navigation
+
+- [ ] [#21](https://github.com/hamstix/haby.dev/issues/21) Apply the [shared D1 decision](docs/adr/0001-hugo-templates.md) to all documentation pages, including the tutorial delivered in #5. Verify stable navigation, headings and reading position during transitions on desktop and mobile.
 
 ### W1b — First deployment and local development
 

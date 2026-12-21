@@ -11,7 +11,7 @@ Docsy provided a working starting point for navigation, search and article layou
 
 - Keep Hugo, English Markdown and static output. Maintain layouts, partials and shortcodes directly in this repository. Use Hugo sections, page weights, heading outlines and syntax highlighting. Derive navigation from the content tree.
 - Replace Docsy and its Bootstrap and Font Awesome assets with native CSS, CSS custom properties, local SVGs and small browser scripts. Remove the Sass build step. Keep fonts, images, scripts and styles on the site with their licenses. Reading and following links must work without JavaScript.
-- Keep the approved B3 homepage, documentation home A, D1 technical pages, D2 tutorials and IA-1 navigation. Keep existing URLs, edit links, heading anchors and the single pinned manifest. Preserve a clear route to articles during the transition.
+- Keep the approved B3 homepage, documentation home A, the shared D1 documentation layout and IA-1 navigation. Keep existing URLs, edit links, heading anchors and the single pinned manifest. Preserve a clear route to articles during the transition.
 - Retain the Hugo-generated local search index with relevance ranking in [#6](https://github.com/hamstix/haby.dev/issues/6). The header loads the index when a reader opens search. Serve all runtime assets locally.
 - Retain the locked install, Linux checks on PRs and main, internal link checks, broken-link control and dependency review. The npm package name `hugo-extended` identifies the Hugo installer. Removing the theme does not require replacing the installer.
 
@@ -20,6 +20,14 @@ Docsy provided a working starting point for navigation, search and article layou
 The site team owns accessible navigation, focus handling, responsive layouts, code presentation, search and regression tests. Authors can add ordinary pages through Markdown and front matter without editing a menu registry. Avoid a separate theme distribution, a client application framework or a new content format.
 
 Accept the cutover only when the existing reading path works in a clean build without theme packages, external runtime requests or placeholder pages. Verify the complete designs and search again at [W1a acceptance](https://github.com/hamstix/haby.dev/issues/7).
+
+## One documentation layout ([#21](https://github.com/hamstix/haby.dev/issues/21))
+
+**Accepted after W1a.** This decision supersedes the separate D2 tutorial layout in [#5](https://github.com/hamstix/haby.dev/issues/5). Switching layouts hid the navigation tree and moved the reading column when readers followed a tutorial link into the reference. Separately centering the documentation home and adding a scrollbar only on long pages also moved common landmarks.
+
+- Use the same D1 shell for the documentation home, section indexes, tutorials, tasks and reference articles. Keep the header, navigation tree, reading column and footer aligned across routes. A missing outline must not recenter the article. Home A can use the outline space for its artwork and cards while preserving the content start.
+- Keep tutorial steps, diagrams, exercises and interactive examples in the article. Place the manifest explorer immediately after the explanation in the comparison step. Use the shared outline for step navigation and the same mobile controls as other articles.
+- Verify stability during navigation as well as after load. Compare short and long pages, mobile panel initialization, font loading, deep links and browser history. Preserve keyboard access, normal scrolling and reading without scripts.
 
 ## Search follow-up (#6)
 
