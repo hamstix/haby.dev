@@ -1,7 +1,5 @@
 {{ define "main" }}
-{{ if .Params.tutorial }}
-  {{ partial "tutorial-shell.html" . }}
-{{ else if eq .Section "docs" }}
+{{ if eq .Section "docs" }}
   {{ partial "docs-shell.html" (dict "page" . "section" false) }}
 {{ else }}
   <article class="reading prose">

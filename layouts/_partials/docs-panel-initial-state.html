@@ -1,0 +1,2 @@
+{{/* Close mobile disclosures while parsing, before their content can affect the first layout. Without JavaScript the native disclosures stay available. */}}
+<script>if (matchMedia('(max-width: 1050px)').matches) document.currentScript.parentElement.open = false;</script>

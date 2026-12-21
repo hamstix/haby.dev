@@ -1,17 +1,4 @@
 // The generated excerpts remain visible without JavaScript.
-const tutorialNavigation = document.querySelector('.tutorial-navigation details');
-const tutorialOutline = document.querySelector('.tutorial-outline');
-const desktopTutorial = window.matchMedia('(min-width: 1051px)');
-
-function collapseTutorialMenus() {
-  if (desktopTutorial.matches) {
-    if (tutorialNavigation) tutorialNavigation.open = false;
-    if (tutorialOutline) tutorialOutline.open = false;
-  }
-}
-collapseTutorialMenus();
-desktopTutorial.addEventListener('change', collapseTutorialMenus);
-
 for (const explorer of document.querySelectorAll('[data-manifest-explorer]')) {
   const panelButtons = explorer.querySelectorAll('[data-component]');
   const panels = explorer.querySelectorAll('[data-component-panel]');

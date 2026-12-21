@@ -1,7 +1,5 @@
 {{ define "main" }}
-{{ if eq .Path "/docs" }}
-  {{ partial "docs-home.html" . }}
-{{ else if eq .Section "docs" }}
+{{ if eq .Section "docs" }}
   {{ partial "docs-shell.html" (dict "page" . "section" true) }}
 {{ else }}
   <article class="reading prose">
