@@ -1,8 +1,10 @@
-{{ if .Pages }}
+{{ $pages := .Pages.ByWeight }}
+{{ if eq .Section "docs" }}{{ $pages = partial "docs-children.html" . }}{{ end }}
+{{ if $pages }}
 <nav aria-label="In this section">
   <h2>In this section</h2>
   <ul class="page-list">
-    {{ range .Pages.ByWeight }}
+    {{ range $pages }}
     <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
     {{ end }}
   </ul>

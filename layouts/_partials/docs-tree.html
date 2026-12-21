@@ -1,0 +1,20 @@
+<ul class="docs-tree">
+  {{ range partial "docs-children.html" .section }}
+    {{ $current := eq . $.current }}
+    {{ $active := or $current (.IsAncestor $.current) }}
+    {{ $children := partial "docs-children.html" . }}
+    <li>
+      {{ if $children }}
+      <details class="docs-branch"{{ if $active }} open{{ end }}>
+        <summary{{ if $active }} class="active-branch"{{ end }}>{{ .Title }}</summary>
+        <div class="docs-branch-links">
+          <a class="docs-tree-link" href="{{ .RelPermalink }}"{{ if $current }} aria-current="page"{{ end }}>Section overview<span class="visually-hidden"> of {{ .Title }}</span></a>
+          {{ partial "docs-tree.html" (dict "section" . "current" $.current) }}
+        </div>
+      </details>
+      {{ else }}
+      <a class="docs-tree-link" href="{{ .RelPermalink }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Title }}</a>
+      {{ end }}
+    </li>
+  {{ end }}
+</ul>

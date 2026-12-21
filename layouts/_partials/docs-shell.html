@@ -1,0 +1,30 @@
+{{ $page := .page }}
+<div class="docs-layout">
+  <aside class="docs-sidebar">
+    <details class="docs-panel" data-docs-panel="navigation" open>
+      <summary>Documentation</summary>
+      <nav aria-label="Documentation navigation" class="docs-navigation">
+        <a class="docs-nav-home" href="{{ relref $page "/docs" }}">Documentation home</a>
+        {{ with site.GetPage "/docs" }}
+          {{ partial "docs-tree.html" (dict "section" . "current" $page) }}
+        {{ end }}
+      </nav>
+    </details>
+  </aside>
+  {{ $outline := $page.TableOfContents }}
+  {{ if in $outline "<a " }}
+    <aside class="docs-outline" aria-label="Article outline">
+      <details class="docs-panel" data-docs-panel="outline" open>
+        <summary>On this page</summary>
+        <div class="outline-links">{{ $outline }}</div>
+      </details>
+    </aside>
+  {{ end }}
+  <article class="docs-article prose">
+    {{ partial "breadcrumbs.html" $page }}
+    <h1>{{ $page.Title }}</h1>
+    {{ $page.Content }}
+    {{ if .section }}{{ partial "children.html" $page }}{{ end }}
+    <p class="edit-link">{{ partial "page-meta-links.html" $page }}</p>
+  </article>
+</div>
