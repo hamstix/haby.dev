@@ -2,11 +2,11 @@
 
 Help teams declare what an application needs, deploy it across environments and maintain each installation. The same model should make sense for an internal service, a SaaS application and software delivered to customers.
 
-**Current focus:** W0 verification and the first W1 reading path. The design and information architecture are approved. Implementation and publication have separate acceptance checks. [Site issues](https://github.com/hamstix/haby.dev/issues) track individual changes.
+**Current focus:** W1a implementation. The design, IA-1 and [TA-1](docs/adr/0001-hugo-templates.md) are approved. Implementation and publication have separate acceptance checks. [Site issues](https://github.com/hamstix/haby.dev/issues) track individual changes.
 
 ## Decisions for the site
 
-- Build static English pages with Hugo Extended, Docsy and Markdown in Git. Prefer built-in navigation and local search. Keep examples neutral and exclude private infrastructure, credentials and internal runbooks.
+- Build static English pages from Markdown in Git using Hugo and repository-owned templates. Use plain CSS and JavaScript with local fonts, icons and visual assets. Keep examples neutral and exclude private infrastructure, credentials and internal runbooks.
 - Use the approved dark B3 homepage with the A2 mark, A0 mascot, Manrope and JetBrains Mono. Lead with “Declare what your app needs.” Show one application in two environments and explain Hamster Habitat in “Why Haby?”.
 - Use design A for the documentation home. The reading mascot and first manifest lead into six reader goals, a four-step deployment path and quick reference links. Keep search in the header.
 - Use D1 for reference and technical reading, D2 for tutorials. Keep the current branch visible, highlight the article and separate the article outline from site navigation on desktop and mobile.
@@ -25,20 +25,22 @@ Help teams declare what an application needs, deploy it across environments and 
 
 ## W0 — Reproducible foundation
 
-- [x] Build the English site with Hugo Extended, Docsy and local search.
+- [x] Bootstrap the English site with Hugo, Docsy and a local search index.
 - [x] Render a pinned manifest on the homepage and in a guided walkthrough.
 - [x] Provide local preview, author guidance and checks for broken local links.
-- [ ] Run clean Linux checks on pull requests and main. Prove a broken internal link fails the check.
+- [x] Verify Linux builds on pull requests and main, including rejection of a broken local link and a successful restored build ([#1](https://github.com/hamstix/haby.dev/issues/1)).
 
 ## W1 — First usable documentation
 
 ### W1a — Website and reading path
 
 - [x] Approve the homepage, documentation home, article designs and IA-1.
-- [ ] Implement the shared header, brand assets, typography, responsive navigation and search.
-- [ ] Build both approved homepages. Adapt their links to available content. Omit empty sections, preview controls and placeholder articles.
-- [ ] Connect the manifest walkthrough, a schema-backed Binding reference and the existing developer guide. Retain the single [pinned example](examples/README.md).
-- [ ] Check keyboard access, contrast, reduced motion, narrow screens and long code samples. Review each exposed color mode and the four-level tree with representative content.
+- [ ] [#2](https://github.com/hamstix/haby.dev/issues/2) Replace Docsy and the Sass build with Hugo templates and plain CSS. Deliver the shared header, brand assets and working layouts for every existing page.
+- [ ] [#3](https://github.com/hamstix/haby.dev/issues/3) Build the D1 shell, four-level IA-1 tree, mobile navigation and article outline from Hugo content.
+- [ ] [#4](https://github.com/hamstix/haby.dev/issues/4) Implement the B3 product homepage with the pinned example and links to available content.
+- [ ] [#5](https://github.com/hamstix/haby.dev/issues/5) Connect the D2 manifest tutorial to the D1 Binding reference. Retain the [pinned example](examples/README.md) and developer guide.
+- [ ] [#6](https://github.com/hamstix/haby.dev/issues/6) Build documentation home A. Compare search options with real queries, then integrate the selected local search experience.
+- [ ] [#7](https://github.com/hamstix/haby.dev/issues/7) Independently verify the full path, local assets, keyboard access, contrast, reduced motion, narrow screens, long code and each exposed color mode. Exclude preview controls, empty sections and placeholder articles.
 
 Exit when a reader can reach the first manifest from either homepage, trace a binding to its resource, find the reference through search and return through navigation. Verify this on desktop and mobile from a clean build.
 
@@ -63,7 +65,7 @@ Exit when an independent reader can complete the installation, deployment and ch
 - [ ] Cover Provision, Adopt and Reference separately from Kubernetes workload adoption. Explain exports, profiles, typed parameters, explicit reconfiguration, updates and troubleshooting.
 - [ ] Verify provider authoring with a public adapter example. Add lifecycle tasks as supported behavior becomes available.
 - [ ] Generate reference data from pinned JSON Schema, CLI registrations and matching help, and product Protobuf contracts. Keep usage guidance in Markdown. Group commands and RPCs by topic and link directly to anchors. Detect missing inputs and drift in CI.
-- [ ] Evaluate search using real reader queries before adding a search dependency.
+- [ ] Recheck search quality and index size as the reference grows.
 
 ## W4 — Publishing and localization
 

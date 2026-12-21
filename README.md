@@ -1,6 +1,6 @@
 # haby.dev
 
-The public website and documentation for [Haby](https://github.com/hamstix/haby). This repository builds a static site from Markdown using Hugo and Docsy. [Project roadmap](ROADMAP.md).
+The public website and documentation for [Haby](https://github.com/hamstix/haby). Hugo builds the site from Markdown. The current bootstrap uses Docsy. [TA-1](docs/adr/0001-hugo-templates.md) records the approved transition to repository-owned templates. [Project roadmap](ROADMAP.md).
 
 ## Preview locally
 
