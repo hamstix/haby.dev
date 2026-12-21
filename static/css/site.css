@@ -149,12 +149,12 @@ main:has(.docs-layout) { width: min(94%, 1500px); padding-top: 2rem; }
 .outline-links a { display: block; color: var(--sub); text-decoration: none; padding: .35rem .65rem; }
 .outline-links a:hover { color: var(--accent); }
 @media (min-width: 1051px) {
-  body:has(.docs-layout) :is(.header-inner, .footer-inner) { width: min(94%, calc(1235px + 2 * clamp(1.5rem, 3.5vw, 3.5rem))); }
+  :is(.header-inner, .footer-inner) { width: min(94%, calc(1235px + 2 * clamp(1.5rem, 3.5vw, 3.5rem))); }
   .docs-panel > summary { list-style-position: inside; }
 }
 @media (max-width: 1050px) {
   main:has(.docs-layout) { width: min(91%, 760px); padding-top: 1rem; }
-  body:has(.docs-layout) :is(.header-inner, .footer-inner) { width: min(91%, 760px); }
+  :is(.header-inner, .footer-inner) { width: min(91%, 760px); }
   .docs-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: .45rem; align-items: start; }
   .docs-layout .docs-sidebar { grid-column: 1; grid-row: 1; }
   .docs-layout .docs-outline { grid-column: 2; grid-row: 1; }
