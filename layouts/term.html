@@ -1,0 +1,6 @@
+{{ define "main" }}
+<section class="reading prose">
+  <h1>{{ .Title }}</h1>
+  {{ if .Pages }}{{ partial "children.html" . }}{{ else }}<p><a href="{{ relref . "/docs" }}">Browse the documentation.</a></p>{{ end }}
+</section>
+{{ end }}

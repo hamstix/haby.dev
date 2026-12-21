@@ -7,8 +7,6 @@
     "check": "npm run build && node scripts/check.mjs"
   },
   "devDependencies": {
-    "@docsy/theme": "0.18.1",
-    "hugo-extended": "0.171.1",
-    "sass-embedded": "1.106.1"
+    "hugo-extended": "0.171.1"
   }
 }

@@ -1,10 +1,10 @@
 # haby.dev
 
-The public website and documentation for [Haby](https://github.com/hamstix/haby). Hugo builds the site from Markdown. The current bootstrap uses Docsy. [TA-1](docs/adr/0001-hugo-templates.md) records the approved transition to repository-owned templates. [Project roadmap](ROADMAP.md).
+The public website and documentation for [Haby](https://github.com/hamstix/haby). Hugo builds the site from Markdown. [TA-1](docs/adr/0001-hugo-templates.md) records the transition to repository-owned Hugo templates, plain CSS and vanilla JavaScript. [Project roadmap](ROADMAP.md).
 
 ## Preview locally
 
-Use Node.js 24 and npm 11. The first install downloads Hugo through the `hugo-extended` npm package, which retains its original name. Since Hugo 0.170, the unified Hugo binary provides the former Extended capabilities except LibSass. Docsy uses Dart Sass through `sass-embedded`. Keep the nested install strategy in `.npmrc` so Docsy can find its assets.
+Use Node.js 24 and npm 11. The first install downloads Hugo through the `hugo-extended` npm package, which retains its original name. Since Hugo 0.170, the unified Hugo binary provides the former Extended capabilities except LibSass. Keep the nested install strategy in `.npmrc` for consistency with CI. Styles, fonts and illustrations are served locally. See [asset provenance](docs/assets.md).
 
 ```sh
 npm ci

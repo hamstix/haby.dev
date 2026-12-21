@@ -1,16 +1,12 @@
 {{ define "main" }}
-<section class="container py-5 my-5">
-  <div class="row align-items-center g-5">
-    <div class="col-lg-6">
-      <p class="fw-bold text-uppercase text-secondary">Haby · Open source alpha</p>
-      {{ .Content }}
-    </div>
-    <div class="col-lg-6">
-      <figure class="bg-body-tertiary p-4 rounded-4">
-        <figcaption class="mb-3 fw-semibold">One login, two components</figcaption>
-        {{ highlight (readFile "examples/application-with-configuration-slots.json") "json" "" }}
-      </figure>
-    </div>
+<section class="landing-hero">
+  <div class="prose">
+    {{ .Content }}
   </div>
+  <img class="mascot" src="{{ "images/haby-house.webp" | relURL }}" width="1200" height="900" alt="The Haby hamster in a house connected to a database, a key and configuration controls.">
 </section>
+<figure class="manifest">
+  <figcaption>One login, two components</figcaption>
+  {{ highlight (readFile "examples/application-with-configuration-slots.json") "json" "" }}
+</figure>
 {{ end }}

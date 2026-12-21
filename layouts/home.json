@@ -1,0 +1,5 @@
+{{- $records := slice -}}
+{{- range where site.Pages "Section" "docs" -}}
+  {{- $records = $records | append (dict "title" .Title "url" .RelPermalink "text" .Plain) -}}
+{{- end -}}
+{{- $records | jsonify -}}
