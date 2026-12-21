@@ -4,6 +4,11 @@
       <img src="{{ "images/haby-mark.svg" | relURL }}" width="40" height="40" alt=""> Haby
     </a>
     <nav aria-label="Main navigation" class="header-nav">
+      {{ if .IsHome }}
+        <a class="product-section-link" href="#how">How it works</a>
+        <a class="product-section-link" href="#cases">Use cases</a>
+        <a class="product-section-link" href="#why">Why Haby?</a>
+      {{ end }}
       {{ range site.Menus.main }}
         <a href="{{ .URL }}"{{ if and .Page (or (eq $.RelPermalink .Page.RelPermalink) (eq $.Section .Page.Section)) }} aria-current="{{ if eq $.RelPermalink .Page.RelPermalink }}page{{ else }}true{{ end }}"{{ end }}>{{ .Name }}</a>
       {{ end }}

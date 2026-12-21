@@ -1,9 +1,5 @@
 ---
 title: Haby
-description: Declare dependencies, review changes and deliver configuration to your services.
+description: Declare what your app needs and maintain each installation across environments.
 ---
-# Application configuration and resources in one manifest
-
-Describe what your services need. Review a plan, apply it and deliver configuration to the components that use it.
-
-[Read your first manifest]({{< relref "/docs/getting-started" >}}) · [Explore the documentation]({{< relref "/docs" >}})
+Describe your application once. Deploy and maintain it across environments. Haby manages resources, credentials, configuration and Kubernetes workloads.
