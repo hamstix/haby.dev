@@ -1,10 +1,10 @@
 # haby.dev
 
-The public website and documentation for [Haby](https://github.com/hamstix/haby). This repository builds a static site from Markdown using Hugo Extended and Docsy. [Project roadmap](ROADMAP.md).
+The public website and documentation for [Haby](https://github.com/hamstix/haby). This repository builds a static site from Markdown using Hugo and Docsy. [Project roadmap](ROADMAP.md).
 
 ## Preview locally
 
-Use Node.js 24 and npm 11. The first install downloads Hugo Extended. Keep the nested install strategy in `.npmrc` so Docsy can find its assets.
+Use Node.js 24 and npm 11. The first install downloads Hugo through the `hugo-extended` npm package, which retains its original name. Since Hugo 0.170, the unified Hugo binary provides the former Extended capabilities except LibSass. Docsy uses Dart Sass through `sass-embedded`. Keep the nested install strategy in `.npmrc` so Docsy can find its assets.
 
 ```sh
 npm ci
