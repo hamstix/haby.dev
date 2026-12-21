@@ -2,7 +2,7 @@
 
 Help teams declare what an application needs, deploy it across environments and maintain each installation. The same model should make sense for an internal service, a SaaS application and software delivered to customers.
 
-**Status** — W1a is complete. The [D1 follow-up](https://github.com/hamstix/haby.dev/issues/21) is in progress before W1b. Publication requires separate approval. See [TA-1](docs/adr/0001-hugo-templates.md) for the template and local search decisions. [Site issues](https://github.com/hamstix/haby.dev/issues) track individual changes.
+**Status** — W1a is complete. The [D1 follow-up](https://github.com/hamstix/haby.dev/issues/21) is complete. W1b is next. Publication requires separate approval. See [TA-1](docs/adr/0001-hugo-templates.md) for the template and local search decisions. [Site issues](https://github.com/hamstix/haby.dev/issues) track individual changes.
 
 ## Decisions for the site
 
@@ -46,7 +46,7 @@ The [accepted build](https://github.com/hamstix/haby.dev/actions/runs/5083123541
 
 ### W1a follow-up — Stable documentation navigation
 
-- [ ] [#21](https://github.com/hamstix/haby.dev/issues/21) Apply the [shared D1 decision](docs/adr/0001-hugo-templates.md) to all documentation pages, including the tutorial delivered in #5. Verify stable navigation, headings and reading position during transitions on desktop and mobile.
+- [x] [#21](https://github.com/hamstix/haby.dev/issues/21) Apply the [shared D1 decision](docs/adr/0001-hugo-templates.md) to all documentation pages, including the tutorial delivered in #5. Verify stable navigation, headings and reading position during transitions on desktop and mobile.
 
 ### W1b — First deployment and local development
 

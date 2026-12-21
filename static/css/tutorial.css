@@ -1,20 +1,3 @@
-
-.tutorial-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 1.5rem; border-bottom: 1px solid var(--rule); padding-bottom: .65rem; margin-bottom: 2rem; }
-.tutorial-navigation, .tutorial-outline { position: relative; }
-.tutorial-navigation .docs-navigation, .tutorial-outline .outline-links { position: absolute; z-index: 4; width: min(20rem, 85vw); max-height: 65vh; overflow-y: auto; padding: 1rem; background: var(--paper); border: 1px solid var(--rule); border-radius: .55rem; box-shadow: 0 12px 30px #0007; }
-.tutorial-outline { justify-self: end; }
-.tutorial-outline .outline-links { right: 0; }
-.tutorial-toolbar .docs-panel > summary { padding: .5rem; margin: 0; min-height: 44px; color: var(--accent); font-size: .85rem; text-transform: none; letter-spacing: 0; }
-.tutorial-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1rem; }
-.tutorial-steps a { display: flex; align-items: center; min-height: 44px; color: var(--sub); text-decoration: none; font-weight: 700; font-size: .85rem; }
-.tutorial-steps a:hover { color: var(--accent); }
-main:has(.tutorial-layout) { width: min(90%, 1370px); padding-top: 1rem; }
-.tutorial-article { display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4.5rem); }
-.tutorial-article > *, .tutorial-content > * { grid-column: 1; min-width: 0; }
-.tutorial-content { display: contents; }
-.tutorial-article h1 { font-size: clamp(2.2rem, 4.25vw, 3.65rem); margin-bottom: .5rem; }
-.tutorial-content > p:first-child { font-size: 1.15rem; }
-.tutorial-content > h2 { margin-top: 2.5rem; margin-bottom: .35rem; font-size: clamp(1.45rem, 2.25vw, 2rem); scroll-margin-top: 1rem; }
 .tutorial-note { background: #2f2922; color: #ffe2c4; border: 1px solid #795533; padding: 1rem; border-radius: .6rem; }
 .tutorial-note strong { color: #ffbe7b; }
 .binding-diagram, .manifest-explorer, .manifest-code { border: 1px solid #36575c; border-radius: .6rem; overflow: hidden; background: var(--soft); min-width: 0; }
@@ -27,7 +10,7 @@ main:has(.tutorial-layout) { width: min(90%, 1370px); padding-top: 1rem; }
 .binding-resource { position: relative; margin-top: .6rem; min-width: 9rem; color: var(--hot); background: #3b2e21; border-color: #b3804e; }
 .binding-resource::before { content: ''; position: absolute; height: .65rem; left: 50%; top: -.65rem; border-left: 2px solid #82c9b0; }
 .binding-diagram figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; padding: .65rem 1rem; border-top: 1px solid var(--rule); margin: 0; font: .85rem var(--sans); }
-.manifest-explorer { grid-column: 2; grid-row: 1 / span 20; align-self: start; position: sticky; top: 1rem; margin-bottom: 1rem; padding-bottom: .5rem; }
+.manifest-explorer { margin-block: 1.25rem; padding-bottom: .5rem; }
 .manifest-explorer-header, .manifest-switch { padding: .8rem 1rem; display: flex; gap: .5rem; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); }
 .manifest-explorer-header h3 { font: 700 .78rem var(--mono); text-transform: uppercase; letter-spacing: .12em; margin: 0; color: var(--sub); }
 .manifest-switch { justify-content: start; }
@@ -45,18 +28,6 @@ main:has(.tutorial-layout) { width: min(90%, 1370px); padding-top: 1rem; }
 .tutorial-check summary, .full-manifest summary { display: list-item; width: fit-content; }
 .full-manifest[open] summary { margin-bottom: .6rem; }
 [hidden] { display: none !important; }
-@media (max-width: 1050px) {
-  main:has(.tutorial-layout) { width: min(91%, 760px); }
-  .tutorial-toolbar { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
-  .tutorial-navigation, .tutorial-outline { flex: 1 1 40%; }
-  .tutorial-navigation .docs-panel > summary, .tutorial-outline > summary { font-weight: 700; }
-  .tutorial-steps { order: 2; justify-content: space-between; width: 100%; gap: .25rem; }
-  .tutorial-steps a { font-size: .8rem; }
-  .tutorial-article, .tutorial-content { display: block; }
-  .tutorial-article .manifest-explorer { position: static; }
-  .tutorial-article h1 { font-size: clamp(2rem, 7vw, 3rem); }
-  .tutorial-content > h2 { margin-top: 2.1rem; }
-}
 .manifest-code figcaption > code { min-width: 0; overflow-wrap: anywhere; }
 .binding-diagram figcaption > code { overflow-wrap: anywhere; }
 .tutorial-content { counter-reset: tutorial-step; }

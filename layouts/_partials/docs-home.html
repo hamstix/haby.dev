@@ -1,4 +1,3 @@
-{{ $page := . }}
 {{ $first := site.GetPage "/docs/getting-started" }}
 {{ $what := site.GetPage "/docs/get-started/start-here/what-is-haby" }}
 {{ $understand := $what | default (site.GetPage "/docs/concepts") }}
@@ -33,9 +32,7 @@
     (dict "page" (site.GetPage "/docs/reference/grpc-api/configurationdelivery/deliverruntime") "title" "DeliverRuntime")
     (dict "page" (site.GetPage "/docs/reference/grpc-api/developerconfigurationdelivery/pulldeveloper") "title" "PullDeveloper")))
 }}
-<div class="docs-layout docs-home">
-  {{ partial "docs-sidebar.html" $page }}
-  <article class="docs-article">
+
     <header class="docs-home-hero">
       <div>
         <p class="docs-home-eyebrow">Haby documentation</p>
@@ -84,5 +81,3 @@
     </section>
     <div class="docs-home-notice">{{ .Content }}{{ with $limits }}<a href="{{ .RelPermalink }}">See current limits →</a>{{ end }}</div>
     <p class="edit-link">{{ partial "page-meta-links.html" . }} <a class="docs-home-top" href="#main">Back to top ↑</a></p>
-  </article>
-</div>
