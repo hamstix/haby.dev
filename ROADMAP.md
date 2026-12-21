@@ -46,6 +46,7 @@ Exit when a reader can reach the first manifest from either homepage, trace a bi
 
 ### W1b — First deployment and local development
 
+- [ ] Complete the documentation home A paths as their articles are ready. The current home links to the first manifest, Concepts, local developer configuration, application manifest structure and Binding. Add What is Haby?, development limits, setup from source, connecting an existing database, provider authoring and troubleshooting when supported. Show the complete Describe / Prepare / Deploy / Maintain route once the PostgreSQL provider, plan and impact-preview guides are ready. Add Kubernetes workload and the command-line and gRPC reference groups when their target articles exist.
 - [ ] Use the 35 IA-1 priority topics as an editorial queue. Cover prerequisites, source setup, access, environments, PostgreSQL, configuration, deployment and troubleshooting. Publish complete, verified paths with their reference targets.
 - [ ] Verify single-instance setup from a clean environment. Record the revision, supported prerequisites, catalog compatibility, access setup and cleanup.
 - [ ] After [Haby #456](https://github.com/hamstix/haby/issues/456), verify the actual development artifacts, checksums and source run before documenting downloads. No public alpha or stable release promise.
