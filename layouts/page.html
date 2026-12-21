@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="reading prose">
+  <nav aria-label="Breadcrumb" class="breadcrumbs">
+    {{ range .Ancestors.Reverse }}{{ if not .IsHome }}<a href="{{ .RelPermalink }}">{{ .Title }}</a><span aria-hidden="true"> / </span>{{ end }}{{ end }}
+    <span aria-current="page">{{ .Title }}</span>
+  </nav>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <p class="edit-link">{{ partial "page-meta-links.html" . }}</p>
+</article>
+{{ end }}
