@@ -9,8 +9,10 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
   <link rel="icon" type="image/svg+xml" href="{{ "images/haby-mark.svg" | relURL }}">
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  {{ if eq .Section "docs" }}<link rel="stylesheet" href="{{ "css/tutorial.css" | relURL }}">{{ end }}
   <script defer src="{{ "js/search.js" | relURL }}"></script>
   {{ if and (eq .Section "docs") (ne .Path "/docs") }}<script defer src="{{ "js/docs-navigation.js" | relURL }}"></script>{{ end }}
+  {{ if or .Params.tutorial .Params.bindingReference }}<script defer src="{{ "js/tutorial.js" | relURL }}"></script>{{ end }}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

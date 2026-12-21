@@ -1,0 +1,31 @@
+{{ $page := . }}
+<div class="tutorial-layout">
+  <div class="tutorial-toolbar">
+    <aside class="tutorial-navigation">
+      <details class="docs-panel" data-docs-panel="navigation">
+        <summary>Documentation</summary>
+        <nav class="docs-navigation" aria-label="Documentation navigation">
+          <a class="docs-nav-home" href="{{ relref $page "/docs" }}">Documentation home</a>
+          {{ with site.GetPage "/docs" }}{{ partial "docs-tree.html" (dict "section" . "current" $page) }}{{ end }}
+        </nav>
+      </details>
+    </aside>
+    <nav class="tutorial-steps" aria-label="Tutorial steps">
+      <a href="#trace-the-connection">Trace</a>
+      <a href="#find-the-resource">Resource</a>
+      <a href="#compare-the-bindings">Bindings</a>
+      <a href="#check-your-understanding">Check</a>
+      <a href="#what-happens-next">Next</a>
+    </nav>
+    <details class="docs-panel tutorial-outline" data-docs-panel="outline">
+      <summary>On this page</summary>
+      <div class="outline-links">{{ $page.TableOfContents }}</div>
+    </details>
+  </div>
+  <article class="tutorial-article prose">
+    {{ partial "breadcrumbs.html" $page }}
+    <h1>{{ $page.Title }}</h1>
+    <div class="tutorial-content">{{ $page.Content }}</div>
+    <p class="edit-link">{{ partial "page-meta-links.html" $page }} · <a href="#main">Back to top ↑</a></p>
+  </article>
+</div>

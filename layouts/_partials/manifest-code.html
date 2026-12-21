@@ -1,0 +1,5 @@
+<figure class="manifest-code" data-manifest-code>
+  <figcaption><code>{{ .path }}</code><button type="button" class="manifest-copy" hidden>Copy</button></figcaption>
+  <pre tabindex="0" aria-label="{{ .path }}"><code>{{- range $index, $line := split (replace .json "\r\n" "\n") "\n" -}}{{- if $index }}{{ "\n" }}{{ end -}}<span{{ if in $line "app-login" }} class="manifest-match"{{ end }}>{{ $line }}</span>{{- end -}}</code></pre>
+  <span class="manifest-status" role="status"></span>
+</figure>

@@ -1,0 +1,31 @@
+{{- $source := readFile "examples/application-with-configuration-slots.json" -}}
+{{- $manifest := $source | transform.Unmarshal -}}
+{{- $spec := $manifest.spec -}}
+{{- $kind := .Get 0 -}}
+{{- $format := dict "indent" "  " -}}
+{{ if eq $kind "resources" }}
+  {{ partial "manifest-code.html" (dict "path" "spec.resources" "json" (jsonify $format $spec.resources)) }}
+{{ else if eq $kind "api" }}
+  {{ partial "manifest-code.html" (dict "path" "spec.components.api.bindings.database" "json" (jsonify $format $spec.components.api.bindings.database)) }}
+{{ else if eq $kind "bindings" }}
+  <aside class="manifest-explorer" data-manifest-explorer>
+    <div class="manifest-explorer-header"><h3>Manifest explorer</h3><button type="button" aria-pressed="false" class="manifest-highlight" hidden>Highlight resource</button></div>
+    <div class="manifest-switch" role="group" aria-label="Choose component" hidden>
+      <button type="button" aria-pressed="true" data-component="api" aria-controls="manifest-api">api</button>
+      <button type="button" aria-pressed="false" data-component="worker" aria-controls="manifest-worker">worker</button>
+    </div>
+    {{ range slice "api" "worker" }}
+    <div id="manifest-{{ . }}" data-component-panel="{{ . }}">
+      {{ $binding := (index $spec.components .).bindings.database }}
+      {{ partial "manifest-code.html" (dict "path" (printf "spec.components.%s.bindings.database" .) "json" (jsonify $format $binding)) }}
+    </div>
+    {{ end }}
+    <p>Both resource references match the resource key <code>app-login</code>.</p>
+    <p>{{ $download := resources.FromString "examples/application-with-configuration-slots.json" $source }}<a href="{{ $download.RelPermalink }}" download>Download JSON ↓</a> · <a href="#full-manifest">Full manifest</a> · <a href="https://github.com/hamstix/haby/blob/2034646ca055663f32c1331ce118f2b6b1cdf2a9/docs/examples/application-with-configuration-slots.json">Source ↗</a></p>
+  </aside>
+{{ else if eq $kind "full" }}
+  <details class="full-manifest" id="full-manifest">
+    <summary>View full manifest</summary>
+    {{ partial "manifest-code.html" (dict "path" "application-with-configuration-slots.json" "json" $source) }}
+  </details>
+{{ end }}
