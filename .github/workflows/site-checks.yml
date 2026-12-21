@@ -1,0 +1,57 @@
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify build tools
+        run: |
+          git rev-parse HEAD
+          node --version
+          npm --version
+          test "$(npm --version | cut -d. -f1)" = 11
+          npm config get install-strategy
+          test "$(npm config get install-strategy)" = nested
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build and check the site
+        run: |
+          ./node_modules/.bin/hugo version
+          npm run check
+      - name: Verify broken local links are rejected
+        run: |
+          probe=public/ci-broken-link-test.html
+          missing=/__ci_broken_link__/index.html
+          log="$RUNNER_TEMP/link-check-negative.log"
+          test ! -e "$probe"
+          test ! -e "public$missing"
+          trap 'rm -f -- "$probe"' EXIT
+          printf '<a href="%s">Broken link test</a>\n' "$missing" > "$probe"
+          if node scripts/check.mjs > "$log" 2>&1; then
+            cat "$log"
+            echo 'Expected the link checker to fail.'
+            exit 1
+          fi
+          cat "$log"
+          grep -Fq 'ci-broken-link-test.html links to missing /__ci_broken_link__/index.html' "$log"
+          rm -- "$probe"
+          trap - EXIT
+      - name: Verify the restored site
+        run: |
+          npm run check
+          test -z "$(git status --porcelain)"
