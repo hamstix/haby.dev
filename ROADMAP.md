@@ -2,7 +2,7 @@
 
 Help teams declare what an application needs, deploy it across environments and maintain each installation. The same model should make sense for an internal service, a SaaS application and software delivered to customers.
 
-**Current focus:** W1a implementation. The design, IA-1 and [TA-1](docs/adr/0001-hugo-templates.md) are approved. Implementation and publication have separate acceptance checks. [Site issues](https://github.com/hamstix/haby.dev/issues) track individual changes.
+**Status** — W1a is complete. W1b is next. Publication requires separate approval. See [TA-1](docs/adr/0001-hugo-templates.md) for the template and local search decisions. [Site issues](https://github.com/hamstix/haby.dev/issues) track individual changes.
 
 ## Decisions for the site
 
@@ -35,14 +35,14 @@ Help teams declare what an application needs, deploy it across environments and 
 ### W1a — Website and reading path
 
 - [x] Approve the homepage, documentation home, article designs and IA-1.
-- [ ] [#2](https://github.com/hamstix/haby.dev/issues/2) Replace Docsy and the Sass build with Hugo templates and plain CSS. Deliver the shared header, brand assets and working layouts for every existing page.
-- [ ] [#3](https://github.com/hamstix/haby.dev/issues/3) Build the D1 shell, four-level IA-1 tree, mobile navigation and article outline from Hugo content.
-- [ ] [#4](https://github.com/hamstix/haby.dev/issues/4) Implement the B3 product homepage with the pinned example and links to available content.
-- [ ] [#5](https://github.com/hamstix/haby.dev/issues/5) Connect the D2 manifest tutorial to the D1 Binding reference. Retain the [pinned example](examples/README.md) and developer guide.
-- [ ] [#6](https://github.com/hamstix/haby.dev/issues/6) Build documentation home A. Compare search options with real queries, then integrate the selected local search experience.
-- [ ] [#7](https://github.com/hamstix/haby.dev/issues/7) Independently verify the full path, local assets, keyboard access, contrast, reduced motion, narrow screens, long code and each exposed color mode. Exclude preview controls, empty sections and placeholder articles.
+- [x] [#2](https://github.com/hamstix/haby.dev/issues/2) Replace Docsy and the Sass build with Hugo templates and plain CSS. Deliver the shared header, brand assets and working layouts for every existing page.
+- [x] [#3](https://github.com/hamstix/haby.dev/issues/3) Build the D1 shell, four-level IA-1 tree, mobile navigation and article outline from Hugo content.
+- [x] [#4](https://github.com/hamstix/haby.dev/issues/4) Implement the B3 product homepage with the pinned example and links to available content.
+- [x] [#5](https://github.com/hamstix/haby.dev/issues/5) Connect the D2 manifest tutorial to the D1 Binding reference. Retain the [pinned example](examples/README.md) and developer guide.
+- [x] [#6](https://github.com/hamstix/haby.dev/issues/6) Build documentation home A. Compare search options with real queries, then integrate the selected local search experience.
+- [x] [#7](https://github.com/hamstix/haby.dev/issues/7) Independently verify the full path, local assets, keyboard access, contrast, reduced motion, narrow screens, long code and each exposed color mode. Exclude preview controls, empty sections and placeholder articles.
 
-Exit when a reader can reach the first manifest from either homepage, trace a binding to its resource, find the reference through search and return through navigation. Verify this on desktop and mobile from a clean build.
+The [accepted build](https://github.com/hamstix/haby.dev/actions/runs/50831235417) supports both entry points. Browser checks covered the first manifest, the Binding reference, search and return navigation at desktop and mobile widths in Edge and Chrome. Both use Chromium. Device testing and a live Haby deployment were outside this check.
 
 ### W1b — First deployment and local development
 
