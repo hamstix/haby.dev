@@ -21,3 +21,13 @@ markup:
   tableOfContents:
     startLevel: 2
     endLevel: 4
+
+cascade:
+  # Remove these unused legacy indexes from this rule when intentionally populated.
+  - target:
+      kind: taxonomy
+      path: '{/categories,/tags}'
+    sitemap:
+      disable: true
+    params:
+      noindex: true
