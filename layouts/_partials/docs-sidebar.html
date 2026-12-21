@@ -1,0 +1,11 @@
+<aside class="docs-sidebar">
+  <details class="docs-panel" data-docs-panel="navigation" open>
+    <summary>Documentation</summary>
+    <nav aria-label="Documentation navigation" class="docs-navigation">
+      <a class="docs-nav-home" href="{{ relref . "/docs" }}"{{ if eq .Path "/docs" }} aria-current="page"{{ end }}>Documentation home</a>
+      {{ with site.GetPage "/docs" }}
+        {{ partial "docs-tree.html" (dict "section" . "current" $) }}
+      {{ end }}
+    </nav>
+  </details>
+</aside>

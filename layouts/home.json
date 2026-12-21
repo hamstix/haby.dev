@@ -1,6 +1,6 @@
 {{- $records := slice -}}
 {{- range where site.Pages "Section" "docs" -}}
-  {{- if or .IsPage .Content (partial "docs-children.html" .) -}}
+  {{- if .Content -}}
     {{- $records = $records | append (dict "title" .Title "url" .RelPermalink "text" .Plain) -}}
   {{- end -}}
 {{- end -}}

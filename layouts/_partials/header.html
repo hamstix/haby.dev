@@ -14,7 +14,7 @@
       {{ end }}
     </nav>
     <details class="search" id="site-search" data-index="{{ "index.json" | relURL }}">
-      <summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span>Search</span></summary>
+      <summary aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span>Search</span><kbd aria-hidden="true">Ctrl K</kbd></summary>
       <div class="search-panel">
         <label for="search-query">Search documentation</label>
         <input id="search-query" type="search" autocomplete="off" placeholder="Binding, configuration…" disabled>

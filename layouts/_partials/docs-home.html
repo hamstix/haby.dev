@@ -1,0 +1,88 @@
+{{ $page := . }}
+{{ $first := site.GetPage "/docs/getting-started" }}
+{{ $what := site.GetPage "/docs/get-started/start-here/what-is-haby" }}
+{{ $understand := $what | default (site.GetPage "/docs/concepts") }}
+{{ $pull := site.GetPage "/docs/tasks/local-configuration" }}
+{{ $manifest := site.GetPage "/docs/reference/application-manifest/overview/application-manifest-structure" | default (site.GetPage "/docs/reference/application-manifest") }}
+{{ $limits := site.GetPage "/docs/get-started/start-here/supported-scenarios-and-development-limits" }}
+{{ $goals := slice
+  (dict "page" $understand "icon" "book" "title" "Understand Haby" "description" "Learn how components, resources and environments fit together.")
+  (dict "page" (site.GetPage "/docs/get-started/start-here/run-haby-from-source") "icon" "server" "title" "Set up Haby" "description" "Run the Host from source and prepare a test environment.")
+  (dict "page" (site.GetPage "/docs/tutorials/existing-systems/connect-an-application-to-an-existing-database") "icon" "link" "title" "Connect an existing app" "description" "Use an existing database and decide what Haby should manage.")
+  (dict "page" $pull "icon" "terminal" "title" "Develop locally" "description" "Pull configuration files for a component on your machine.")
+  (dict "page" (site.GetPage "/docs/extend-haby/resource-providers/provider-responsibilities-and-extension-points") "icon" "box" "title" "Build a provider" "description" "Connect a new resource type to Haby.")
+  (dict "page" (site.GetPage "/docs/tasks/troubleshooting/a-generation-has-not-reached-applied") "icon" "search" "title" "Troubleshoot" "description" "Find out why a deployment has not reached Applied.")
+}}
+{{ $steps := slice
+  (dict "page" $first "number" "01" "title" "Describe" "description" "Identify the resources your app needs.")
+  (dict "page" (site.GetPage "/docs/tasks/providers/register-and-check-a-postgresql-provider") "number" "02" "title" "Prepare" "description" "Connect a PostgreSQL provider.")
+  (dict "page" (site.GetPage "/docs/tasks/deploy-and-update/create-inspect-and-check-a-plan") "number" "03" "title" "Deploy" "description" "Review a plan before committing it.")
+  (dict "page" (site.GetPage "/docs/tasks/reconfigure-installations/preview-affected-applications") "number" "04" "title" "Maintain" "description" "Check the impact of a configuration change.")
+}}
+{{ $groups := slice
+  (dict "title" "Manifest" "links" (slice
+    (dict "page" $manifest "title" "Application manifest structure")
+    (dict "page" (site.GetPage "/docs/reference/application-manifest/components/binding") "title" "Binding")
+    (dict "page" (site.GetPage "/docs/reference/provider-profile-and-kubernetes-schemas/kubernetes-workload") "title" "Kubernetes workload")))
+  (dict "title" "Command line" "links" (slice
+    (dict "page" (site.GetPage "/docs/reference/command-line/habyctl/plan") "title" "habyctl plan")
+    (dict "page" (site.GetPage "/docs/reference/command-line/habyctl/deployment") "title" "habyctl deployment")
+    (dict "page" (site.GetPage "/docs/reference/command-line/habydev/pull") "title" "habydev pull")))
+  (dict "title" "gRPC API" "links" (slice
+    (dict "page" (site.GetPage "/docs/reference/grpc-api/manifestoperator/plans-deployments-and-operations") "title" "Plans, deployments and operations")
+    (dict "page" (site.GetPage "/docs/reference/grpc-api/configurationdelivery/deliverruntime") "title" "DeliverRuntime")
+    (dict "page" (site.GetPage "/docs/reference/grpc-api/developerconfigurationdelivery/pulldeveloper") "title" "PullDeveloper")))
+}}
+<div class="docs-layout docs-home">
+  {{ partial "docs-sidebar.html" $page }}
+  <article class="docs-article">
+    <header class="docs-home-hero">
+      <div>
+        <p class="docs-home-eyebrow">Haby documentation</p>
+        <h1>Start with your app.</h1>
+        <p>Describe what your application needs, then deploy and maintain it across environments.</p>
+        <div class="docs-home-actions">
+          {{ with $first }}<a class="docs-home-primary" href="{{ .RelPermalink }}">Read your first manifest <span aria-hidden="true">→</span></a>{{ end }}
+          {{ with $what }}<a href="{{ .RelPermalink }}">What is Haby?</a>{{ end }}
+        </div>
+      </div>
+      <div class="docs-home-reader"><img src="{{ "images/haby-reader.webp" | relURL }}" width="1200" height="800" alt=""></div>
+    </header>
+    <section aria-labelledby="goals-heading">
+      <h2 id="goals-heading">What would you like to do?</h2>
+      <div class="docs-home-goals">
+        {{ range $goals }}{{ if .page }}
+          <a class="docs-home-card" href="{{ .page.RelPermalink }}">
+            {{ partial "docs-home-icon.html" .icon }}
+            <strong>{{ .title }}</strong><span>{{ .description }}</span>
+            <span class="docs-home-arrow" aria-hidden="true">→</span>
+          </a>
+        {{ end }}{{ end }}
+      </div>
+    </section>
+    {{ if eq (len (where $steps "page" "ne" nil)) (len $steps) }}
+    <section aria-labelledby="journey-heading">
+      <h2 id="journey-heading">From manifest to deployment</h2>
+      <div class="docs-home-steps">
+        {{ range $steps }}
+          <a href="{{ .page.RelPermalink }}"><span class="docs-home-number">{{ .number }}</span><strong>{{ .title }}</strong><span>{{ .description }}</span></a>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+    <section aria-labelledby="quick-heading">
+      <h2 id="quick-heading">Quick reference</h2>
+      <div class="docs-home-references">
+        {{ range $groups }}
+          {{ $live := where .links "page" "ne" nil }}
+          {{ if $live }}<div>
+            <h3>{{ .title }}</h3>
+            <ul>{{ range $live }}<li><a href="{{ .page.RelPermalink }}">{{ .title }} <span aria-hidden="true">→</span></a></li>{{ end }}</ul>
+          </div>{{ end }}
+        {{ end }}
+      </div>
+    </section>
+    <div class="docs-home-notice">{{ .Content }}{{ with $limits }}<a href="{{ .RelPermalink }}">See current limits →</a>{{ end }}</div>
+    <p class="edit-link">{{ partial "page-meta-links.html" . }} <a class="docs-home-top" href="#main">Back to top ↑</a></p>
+  </article>
+</div>
