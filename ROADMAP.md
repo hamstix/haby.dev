@@ -48,6 +48,11 @@ The [accepted build](https://github.com/hamstix/haby.dev/actions/runs/5083123541
 
 - [x] [#21](https://github.com/hamstix/haby.dev/issues/21) Apply the [shared D1 decision](docs/adr/0001-hugo-templates.md) to all documentation pages, including the tutorial delivered in #5. Verify stable navigation, headings and reading position during transitions on desktop and mobile.
 
+### Languages and documentation versions
+
+- [ ] Validate [ADR 0002](docs/adr/0002-languages-and-versions.md) with two private Git snapshots, English and Russian, isolated search and a shared template change ([#25](https://github.com/hamstix/haby.dev/issues/25)).
+- [ ] Add Russian content and localized navigation, interface and search. Track English revisions, show missing translations explicitly and verify Cyrillic on desktop and mobile. Keep Development as the only line until release.
+
 ### W1b — First deployment and local development
 
 - [ ] Complete the documentation home A paths as their articles are ready. The current home links to the first manifest, Concepts, local developer configuration, application manifest structure and Binding. Add What is Haby?, development limits, setup from source, connecting an existing database, provider authoring and troubleshooting when supported. Show the complete Describe / Prepare / Deploy / Maintain route once the PostgreSQL provider, plan and impact-preview guides are ready. Add Kubernetes workload and the command-line and gRPC reference groups when their target articles exist.
@@ -72,8 +77,7 @@ Exit when an independent reader can complete the installation, deployment and ch
 - [ ] Generate reference data from pinned JSON Schema, CLI registrations and matching help, and product Protobuf contracts. Keep usage guidance in Markdown. Group commands and RPCs by topic and link directly to anchors. Detect missing inputs and drift in CI.
 - [ ] Recheck search quality and index size as the reference grows.
 
-## W4 — Publishing and localization
+## W4 — Publishing and release lines
 
 - [ ] Add a Markdown blog and release notes when there is content to publish.
-- [ ] Add Russian translations with English source revision tracking and a visible fallback for missing pages.
-- [ ] Add version selection when multiple supported builds require different instructions. Preserve stable links and redirects.
+- [ ] Pin reviewed content and product inputs per major.minor. Introduce Latest, numbered links and Next as needed. Preserve language and article context across switches.
