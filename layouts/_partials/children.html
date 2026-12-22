@@ -1,8 +1,8 @@
 {{ $pages := .Pages.ByWeight }}
 {{ if eq .Section "docs" }}{{ $pages = partial "docs-children.html" . }}{{ end }}
 {{ if $pages }}
-<nav aria-label="In this section">
-  <h2>In this section</h2>
+<nav aria-label="{{ i18n "in-this-section" }}">
+  <h2>{{ i18n "in-this-section" }}</h2>
   <ul class="page-list">
     {{ range $pages }}
     <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>

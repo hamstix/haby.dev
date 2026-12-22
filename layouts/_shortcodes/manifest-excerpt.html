@@ -9,8 +9,8 @@
   {{ partial "manifest-code.html" (dict "path" "spec.components.api.bindings.database" "json" (jsonify $format $spec.components.api.bindings.database)) }}
 {{ else if eq $kind "bindings" }}
   <aside class="manifest-explorer" data-manifest-explorer>
-    <div class="manifest-explorer-header"><h3>Manifest explorer</h3><button type="button" aria-pressed="false" class="manifest-highlight" hidden>Highlight resource</button></div>
-    <div class="manifest-switch" role="group" aria-label="Choose component" hidden>
+    <div class="manifest-explorer-header"><h3>{{ i18n "manifest-explorer" }}</h3><button type="button" aria-pressed="false" class="manifest-highlight" hidden>{{ i18n "highlight-resource" }}</button></div>
+    <div class="manifest-switch" role="group" aria-label="{{ i18n "choose-component" }}" hidden>
       <button type="button" aria-pressed="true" data-component="api" aria-controls="manifest-api">api</button>
       <button type="button" aria-pressed="false" data-component="worker" aria-controls="manifest-worker">worker</button>
     </div>
@@ -20,12 +20,12 @@
       {{ partial "manifest-code.html" (dict "path" (printf "spec.components.%s.bindings.database" .) "json" (jsonify $format $binding)) }}
     </div>
     {{ end }}
-    <p>Both resource references match the resource key <code>app-login</code>.</p>
-    <p>{{ $download := resources.FromString "examples/application-with-configuration-slots.json" $source }}<a href="{{ $download.RelPermalink }}" download>Download JSON ↓</a> · <a href="#full-manifest">Full manifest</a> · <a href="{{ partial "example-source.html" . }}">Source ↗</a></p>
+    <p>{{ i18n "binding-resource-key-description" }}<code>app-login</code>.</p>
+    <p>{{ $download := resources.FromString "examples/application-with-configuration-slots.json" $source }}<a href="{{ $download.RelPermalink }}" download>{{ i18n "download-json" }}</a> · <a href="#full-manifest">{{ i18n "full-manifest" }}</a> · <a href="{{ partial "example-source.html" . }}">{{ i18n "source" }}</a></p>
   </aside>
 {{ else if eq $kind "full" }}
   <details class="full-manifest" id="full-manifest">
-    <summary>View full manifest</summary>
+    <summary>{{ i18n "view-full-manifest" }}</summary>
     {{ partial "manifest-code.html" (dict "path" "application-with-configuration-slots.json" "json" $source) }}
   </details>
 {{ end }}

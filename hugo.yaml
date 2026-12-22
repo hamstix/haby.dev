@@ -1,10 +1,20 @@
 baseURL: https://haby.dev/
 title: Haby
 defaultContentLanguage: en
+disableDefaultLanguageRedirect: true
 languages:
   en:
     label: English
+    locale: en
+    weight: 1
     contentDir: content/en
+  ru:
+    label: Русский
+    locale: ru
+    weight: 2
+    contentDir: content/ru
+    params:
+      description: Управление конфигурацией приложений и ресурсами
 menus:
   main:
     - {identifier: docs, name: Docs, pageRef: /docs, weight: 10}

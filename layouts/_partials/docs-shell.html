@@ -4,9 +4,9 @@
   {{ partial "docs-sidebar.html" $page }}
   {{ $outline := $page.TableOfContents }}
   {{ if and (not $home) (in $outline "<a ") }}
-    <aside class="docs-outline" aria-label="Article outline">
+    <aside class="docs-outline" aria-label="{{ i18n "article-outline" }}">
       <details class="docs-panel" data-docs-panel="outline" open>
-        <summary>On this page</summary>
+        <summary>{{ i18n "on-this-page" }}</summary>
         {{ partial "docs-panel-initial-state.html" . }}
         <div class="outline-links">{{ $outline }}</div>
       </details>
@@ -20,7 +20,7 @@
       <h1>{{ $page.Title }}</h1>
       {{ if $page.Params.tutorial }}<div class="tutorial-content">{{ $page.Content }}</div>{{ else }}{{ $page.Content }}{{ end }}
       {{ if .section }}{{ partial "children.html" $page }}{{ end }}
-      <p class="edit-link">{{ partial "page-meta-links.html" $page }}{{ if $page.Params.tutorial }} · <a href="#main">Back to top ↑</a>{{ end }}</p>
+      <footer class="edit-link">{{ partial "page-meta-links.html" $page }}<a class="back-to-top" href="#main">{{ i18n "back-to-top" }}</a></footer>
     {{ end }}
   </article>
 </div>

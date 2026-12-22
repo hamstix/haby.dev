@@ -1,6 +1,6 @@
 {{ define "main" }}
 <section class="reading prose">
-  <h1>Page not found</h1>
-  <p>The page may have moved. You can <a href="{{ site.Home.RelPermalink }}">return home</a> or <a href="{{ relref . "/docs" }}">browse the documentation</a>.</p>
+  <h1>{{ i18n "page-not-found" }}</h1>
+  <p>{{ i18n "the-page-may-have-moved-you-can" }}<a href="{{ site.Home.RelPermalink }}">{{ i18n "return-home" }}</a>{{ i18n "or" }}<a href="{{ partial "localized-ref.html" (dict "path" "/docs") }}">{{ i18n "browse-documentation-link" }}</a>.</p>
 </section>
 {{ end }}

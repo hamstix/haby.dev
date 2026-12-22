@@ -16,3 +16,5 @@ The WebP derivatives preserve original aspect ratios and transparency, with high
 - JetBrains Mono Variable Latin, from `@fontsource-variable/jetbrains-mono` 5.3.1 ([upstream](https://github.com/JetBrains/JetBrainsMono)). SIL Open Font License 1.1, [license](../static/fonts/jetbrains-mono-OFL.txt).
 
 The English site uses the original Latin WOFF2 subsets from the approved design's vendored font packages. Browser fallbacks cover characters outside these subsets. The original license notices accompany the delivered binaries.
+
+The Russian site additionally serves the Cyrillic WOFF2 subsets from the same package versions and under the same licenses. Unicode ranges restrict these files to the Cyrillic characters used by the site.
