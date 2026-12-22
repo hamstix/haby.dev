@@ -6,14 +6,14 @@
     <li>
       {{ if $children }}
       <details class="docs-branch"{{ if $active }} open{{ end }}>
-        <summary{{ if $active }} class="active-branch"{{ end }}>{{ .Title }}</summary>
+        <summary{{ if $active }} class="active-branch"{{ end }}>{{ partial "docs-nav-icon.html" . }}<span>{{ .Title }}</span></summary>
         <div class="docs-branch-links">
           <a class="docs-tree-link" href="{{ .RelPermalink }}"{{ if $current }} aria-current="page"{{ end }}>Section overview<span class="visually-hidden"> of {{ .Title }}</span></a>
           {{ partial "docs-tree.html" (dict "section" . "current" $.current) }}
         </div>
       </details>
       {{ else }}
-      <a class="docs-tree-link" href="{{ .RelPermalink }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Title }}</a>
+      <a class="docs-tree-link" href="{{ .RelPermalink }}"{{ if $current }} aria-current="page"{{ end }}>{{ partial "docs-nav-icon.html" . }}<span>{{ .Title }}</span></a>
       {{ end }}
     </li>
   {{ end }}

@@ -13,7 +13,7 @@
   <link rel="preload" href="{{ "fonts/jetbrains-mono-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
   {{ if eq .Section "docs" }}<link rel="stylesheet" href="{{ "css/tutorial.css" | relURL }}">{{ end }}
-  <script defer src="{{ "js/search.js" | relURL }}"></script>
+  {{ if site.Home.OutputFormats.Get "json" }}<script defer src="{{ "js/search.js" | relURL }}"></script>{{ end }}
   {{ if eq .Section "docs" }}<script defer src="{{ "js/docs-navigation.js" | relURL }}"></script>{{ end }}
   {{ if or .Params.tutorial .Params.bindingReference }}<script defer src="{{ "js/tutorial.js" | relURL }}"></script>{{ end }}
 </head>
