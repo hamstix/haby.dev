@@ -1,0 +1,42 @@
+<section id="security" class="product-section product-security" aria-labelledby="security-heading">
+  <div class="wrap">
+    <div class="product-security-heading">
+      <p class="product-label">{{ i18n "security-label" }}</p>
+      <h2 id="security-heading">{{ i18n "security-heading-question" }} <em>{{ i18n "security-heading-configuration" }}</em></h2>
+      <p>{{ i18n "security-request-check" }} <span data-security-instruction hidden>{{ i18n "security-try-revocation" }}</span><noscript>{{ i18n "security-static-revocation" }}</noscript></p>
+    </div>
+    <div class="security-example">
+      <div class="security-example-header">
+        <span>{{ i18n "security-example" }} · Orders</span>
+        <button type="button" class="security-switch" role="switch" aria-checked="true" aria-label="{{ i18n "security-allow-orders" }}" hidden>
+          <span class="security-switch-track" aria-hidden="true"></span>{{ i18n "security-access" }}
+        </button>
+      </div>
+      <div class="security-flow">
+        <div class="security-station">
+          <div class="security-station-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7Z M2 7l10 5 10-5M12 12v10"/></svg></div>
+          <strong>Orders</strong><small>{{ i18n "security-request" }}</small>
+        </div>
+        <div class="security-wire" aria-hidden="true"><span></span></div>
+        <div class="security-station security-check">
+          <div class="security-station-icon"><img src="{{ "images/haby-mark.svg" | relURL }}" width="56" height="56" alt=""></div>
+          <strong>Haby</strong><small>{{ i18n "security-access-check" }}</small>
+        </div>
+        <div class="security-wire security-delivery" aria-hidden="true"><span></span></div>
+        <div class="security-station security-configuration">
+          <div class="security-station-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 12h6M9 16h4"/></svg></div>
+          <strong>{{ i18n "configuration" }}</strong><small class="security-delivery-state" data-delivered="{{ i18n "security-delivered" }}" data-withheld="{{ i18n "security-withheld" }}">{{ i18n "security-delivered" }}</small>
+        </div>
+      </div>
+      <div class="security-verdict">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path class="security-success-icon" d="M4 13l5 5L20 6"/><path class="security-denied-icon" d="M5 5l14 14M19 5 5 19"/></svg>
+        <div class="security-result">
+          <span role="status" data-allowed="{{ i18n "security-allowed" }}" data-denied="{{ i18n "security-denied" }}">{{ i18n "security-allowed" }}</span>
+          <span aria-hidden="true" class="security-result-size">{{ i18n "security-allowed" }}</span>
+          <span aria-hidden="true" class="security-result-size">{{ i18n "security-denied" }}</span>
+        </div>
+      </div>
+    </div>
+    <p class="security-encryption"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg>{{ i18n "security-masterkey-mode" }}</p>
+  </div>
+</section>
