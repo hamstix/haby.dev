@@ -21,6 +21,10 @@
   {{ end }}
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
   <script defer src="{{ "js/language.js" | relURL }}"></script>
+  {{ if .IsHome }}
+    <link rel="stylesheet" href="{{ "css/security.css" | relURL }}">
+    <script defer src="{{ "js/security-example.js" | relURL }}"></script>
+  {{ end }}
   {{ if eq .Section "docs" }}<link rel="stylesheet" href="{{ "css/tutorial.css" | relURL }}">{{ end }}
   {{ if site.Home.OutputFormats.Get "json" }}<script defer src="{{ "js/search.js" | relURL }}"></script>{{ end }}
   {{ if eq .Section "docs" }}<script defer src="{{ "js/docs-navigation.js" | relURL }}"></script>{{ end }}
