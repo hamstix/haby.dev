@@ -42,6 +42,19 @@ for (const file of englishFiles) {
   if (!russianFiles.includes(file)) {
     assert.ok(!existsSync(join('public', translated.slice(1), 'index.html')), 'Unexpected Russian page for ' + page);
     assert.match(html, /translation is unavailable/);
+    const ancestors = page.split('/').filter(Boolean);
+    ancestors.pop();
+    let nearest = '/ru/';
+    while (ancestors.length) {
+      const candidate = '/' + ancestors.join('/') + '/';
+      if (russianFiles.some(source => route(source) === candidate)) {
+        nearest = '/ru' + candidate;
+        break;
+      }
+      ancestors.pop();
+    }
+    assert.ok(html.includes('class=language-fallback-current href=' + page), 'Missing English fallback link: ' + page);
+    assert.ok(html.includes('class=language-fallback-section href=' + nearest + ' hreflang=ru'), 'Missing nearest translated section: ' + page);
     continue;
   }
   const russianHtml = read(translated.slice(1) + 'index.html');
