@@ -1,7 +1,22 @@
 {{- $records := slice -}}
+{{- $suggestions := slice -}}
+{{- range slice "/docs/getting-started" "/docs/reference/application-manifest/components/binding" "/docs/reference/application-manifest" "/docs/tasks/local-configuration" -}}
+  {{- with site.GetPage . -}}
+    {{- $suggestions = $suggestions | append . -}}
+  {{- end -}}
+{{- end -}}
 {{- range where site.Pages "Section" "docs" -}}
   {{- if .Content -}}
-    {{- $records = $records | append (dict "title" .Title "url" .RelPermalink "text" .Plain) -}}
+    {{- $ancestors := slice -}}
+    {{- range .Ancestors.Reverse -}}
+      {{- if not .IsHome -}}{{- $ancestors = $ancestors | append .Title -}}{{- end -}}
+    {{- end -}}
+    {{- $suggestion := 0 -}}
+    {{- $page := . -}}
+    {{- range $index, $candidate := $suggestions -}}
+      {{- if eq $candidate $page -}}{{- $suggestion = add $index 1 -}}{{- end -}}
+    {{- end -}}
+    {{- $records = $records | append (dict "title" .Title "url" .RelPermalink "text" .Plain "ancestors" $ancestors "suggestion" $suggestion) -}}
   {{- end -}}
 {{- end -}}
 {{- $records | jsonify -}}

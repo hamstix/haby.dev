@@ -21,7 +21,7 @@
     </div>
     {{ end }}
     <p>Both resource references match the resource key <code>app-login</code>.</p>
-    <p>{{ $download := resources.FromString "examples/application-with-configuration-slots.json" $source }}<a href="{{ $download.RelPermalink }}" download>Download JSON ↓</a> · <a href="#full-manifest">Full manifest</a> · <a href="https://github.com/hamstix/haby/blob/2034646ca055663f32c1331ce118f2b6b1cdf2a9/docs/examples/application-with-configuration-slots.json">Source ↗</a></p>
+    <p>{{ $download := resources.FromString "examples/application-with-configuration-slots.json" $source }}<a href="{{ $download.RelPermalink }}" download>Download JSON ↓</a> · <a href="#full-manifest">Full manifest</a> · <a href="{{ partial "example-source.html" . }}">Source ↗</a></p>
   </aside>
 {{ else if eq $kind "full" }}
   <details class="full-manifest" id="full-manifest">

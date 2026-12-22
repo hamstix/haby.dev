@@ -1,27 +1,43 @@
 <header class="site-header">
   <div class="wrap header-inner">
+    {{ if eq .Section "docs" }}<button type="button" class="open-tree" aria-label="Browse documentation" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"></path></svg></button>{{ end }}
     <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="Haby home">
-      <img src="{{ "images/haby-mark.svg" | relURL }}" width="40" height="40" alt=""> Haby
+      <img src="{{ "images/haby-mark.svg" | relURL }}" width="38" height="38" alt=""> Haby
     </a>
-    <nav aria-label="Main navigation" class="header-nav">
-      {{ if .IsHome }}
+    {{ range site.Menus.main }}{{ if eq .Identifier "docs" }}{{ with .Page }}
+      <details class="section-list">
+        <summary>Docs <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></summary>
+        <nav aria-label="Documentation sections">
+          <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>Documentation home</a>
+          {{ range partial "docs-children.html" . }}
+            <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ else if .IsAncestor $ }} aria-current="true"{{ end }}>{{ .Title }}</a>
+          {{ end }}
+        </nav>
+      </details>
+    {{ end }}{{ end }}{{ end }}
+    <span class="stage">Development</span>
+    {{ if .IsHome }}
+      <nav aria-label="Product navigation" class="header-nav">
         <a class="product-section-link" href="#how">How it works</a>
         <a class="product-section-link" href="#cases">Use cases</a>
         <a class="product-section-link" href="#why">Why Haby?</a>
-      {{ end }}
-      {{ range site.Menus.main }}
-        <a href="{{ .URL }}"{{ if and .Page (or (eq $.RelPermalink .Page.RelPermalink) (eq $.Section .Page.Section)) }} aria-current="{{ if eq $.RelPermalink .Page.RelPermalink }}page{{ else }}true{{ end }}"{{ end }}>{{ .Name }}</a>
-      {{ end }}
-    </nav>
-    <details class="search" id="site-search" data-index="{{ "index.json" | relURL }}">
-      <summary aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span>Search</span><kbd aria-hidden="true">Ctrl K</kbd></summary>
-      <div class="search-panel">
-        <label for="search-query">Search documentation</label>
-        <input id="search-query" type="search" autocomplete="off" placeholder="Binding, configuration…" disabled>
-        <p id="search-status" role="status">Browse the <a href="{{ relref . "/docs" }}">documentation</a>.</p>
+      </nav>
+    {{ end }}
+    {{ with site.Home.OutputFormats.Get "json" }}
+      <button type="button" class="find" aria-label="Search documentation" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog" aria-controls="site-search" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg> <span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+      <dialog id="site-search" aria-labelledby="finder-title" data-index="{{ .RelPermalink }}">
+        <div class="modal-top">
+          <label for="search-query" id="finder-title">Search documentation</label>
+          <button type="button" class="search-close" aria-label="Close search">×</button>
+        </div>
+        <input id="search-query" type="search" autocomplete="off" placeholder="Search pages, fields and methods…" autofocus>
+        <p id="search-status" role="status">Browse the <a href="{{ relref $ "/docs" }}">documentation</a>.</p>
         <ul id="search-results"></ul>
-        <noscript><p>Search needs JavaScript. All documents remain available through the documentation links.</p></noscript>
-      </div>
-    </details>
+      </dialog>
+      <script>if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) document.currentScript.parentElement.querySelector('.find').hidden = false;</script>
+    {{ end }}
+    {{ range site.Menus.main }}{{ if eq .Identifier "github" }}
+      <a class="git" href="{{ .URL }}" aria-label="Haby on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.9-1.37-3.9-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.07-.73.08-.71.08-.71 1.17.08 1.8 1.2 1.8 1.2 1.04 1.78 2.73 1.26 3.4.96.1-.75.4-1.26.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.77.12 3.07.74.82 1.2 1.85 1.2 3.12 0 4.45-2.73 5.43-5.31 5.72.42.36.79 1.07.79 2.15v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"></path></svg> <span>GitHub ↗</span></a>
+    {{ end }}{{ end }}
   </div>
 </header>

@@ -1,19 +1,15 @@
 const desktop = window.matchMedia('(min-width: 1051px)');
+const drawerSupported = typeof HTMLDialogElement !== 'undefined' && typeof HTMLDialogElement.prototype.showModal === 'function';
 const navigation = document.querySelector('[data-docs-panel="navigation"]');
 const navigationTree = navigation.querySelector('nav');
 const currentArticle = navigationTree.querySelector('[aria-current="page"]');
 const outline = document.querySelector('[data-docs-panel="outline"]');
 
 // Move the existing server-rendered tree into a native modal on small screens.
-const trigger = document.createElement('button');
-trigger.type = 'button';
-trigger.className = 'docs-drawer-trigger';
-trigger.textContent = 'Documentation';
+const trigger = document.querySelector('.open-tree');
 trigger.setAttribute('aria-haspopup', 'dialog');
 trigger.setAttribute('aria-controls', 'docs-drawer');
 trigger.setAttribute('aria-expanded', 'false');
-trigger.hidden = true;
-navigation.before(trigger);
 
 const drawer = document.createElement('dialog');
 drawer.id = 'docs-drawer';
@@ -59,8 +55,8 @@ function closeDrawer() {
 
 function setPanels() {
   closeDrawer();
-  trigger.hidden = desktop.matches;
-  navigation.hidden = !desktop.matches;
+  trigger.hidden = desktop.matches || !drawerSupported;
+  navigation.hidden = !desktop.matches && drawerSupported;
   navigation.open = desktop.matches;
   if (desktop.matches) revealCurrent(navigation.parentElement);
   if (outline) outline.open = desktop.matches;

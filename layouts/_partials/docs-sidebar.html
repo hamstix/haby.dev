@@ -2,11 +2,18 @@
   <details class="docs-panel" data-docs-panel="navigation" open>
     <summary>Documentation</summary>
     {{ partial "docs-panel-initial-state.html" . }}
+    <script>
+      if (matchMedia('(max-width: 1050px)').matches && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+        document.querySelector('.open-tree').hidden = false;
+        document.currentScript.parentElement.hidden = true;
+      }
+    </script>
     <nav aria-label="Documentation navigation" class="docs-navigation">
-      <a class="docs-nav-home" href="{{ relref . "/docs" }}"{{ if eq .Path "/docs" }} aria-current="page"{{ end }}>Documentation home</a>
+      <a class="docs-nav-home" href="{{ relref . "/docs" }}"{{ if eq .Path "/docs" }} aria-current="page"{{ end }}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10 12 3 20 10V21H4Z M10 21V14H14V21"/></svg> Documentation home</a>
       {{ with site.GetPage "/docs" }}
         {{ partial "docs-tree.html" (dict "section" . "current" $) }}
       {{ end }}
+      <div class="tree-note">Development documentation<br><a href="{{ partial "example-source.html" . }}">Example source · {{ substr site.Params.exampleRevision 0 7 }} <span aria-hidden="true">↗</span></a></div>
     </nav>
   </details>
 </aside>

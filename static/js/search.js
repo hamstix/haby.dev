@@ -2,10 +2,11 @@ const search = document.querySelector('#site-search');
 const query = document.querySelector('#search-query');
 const status = document.querySelector('#search-status');
 const results = document.querySelector('#search-results');
-const summary = search.querySelector('summary');
+const searchTrigger = document.querySelector('.find');
+const sections = document.querySelector('.section-list');
 let index;
 let loading;
-let previousFocus = summary;
+let previousFocus = searchTrigger;
 
 function words(text) {
   return text.toLowerCase().match(/[\p{L}\p{N}_]+/gu) || [];
@@ -40,20 +41,25 @@ function renderResults() {
   if (!index) return;
   const terms = words(query.value);
   results.replaceChildren();
-  if (!terms.length) {
-    status.textContent = 'Enter a word or phrase to search the documentation.';
-    return;
-  }
-  const matches = rankPages(index, terms);
-  status.textContent = matches.length ? `${matches.length} result${matches.length === 1 ? '' : 's'}.` : 'No results.';
+  const matches = terms.length ? rankPages(index, terms) :
+    index.filter(page => page.suggestion).sort((a, b) => a.suggestion - b.suggestion);
+  status.textContent = terms.length ?
+    (matches.length ? `${matches.length} result${matches.length === 1 ? '' : 's'}.` : 'No results. Try another term.') :
+    'Start with these pages.';
   for (const page of matches) {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = page.url;
-    link.textContent = page.title;
+    if (page.ancestors.length) {
+      const path = document.createElement('small');
+      path.textContent = page.ancestors.join(' › ');
+      link.append(path);
+    }
+    link.append(page.title);
     item.append(link);
     results.append(item);
   }
+  results.scrollTop = 0;
 }
 
 async function loadIndex() {
@@ -62,39 +68,52 @@ async function loadIndex() {
   return prepareIndex(await response.json());
 }
 
-search.addEventListener('toggle', async () => {
-  if (!search.open) return;
+async function openSearch() {
+  if (search.open || typeof search.showModal !== 'function') return;
+  previousFocus = document.activeElement;
+  if (sections) sections.open = false;
+  search.showModal();
+  query.focus();
+  query.select();
   if (!index) {
     status.textContent = 'Loading documentation index…';
     try {
       loading ??= loadIndex();
       index = await loading;
-      query.disabled = false;
     } catch {
       loading = undefined;
       status.textContent = 'Search is unavailable. Use the Docs link to browse the documentation.';
       return;
     }
   }
-  // Do not steal focus after the reader has left a slow-loading search.
-  if (search.open && search.contains(document.activeElement)) query.focus();
-  renderResults();
+  if (search.open) renderResults();
+}
+
+searchTrigger.addEventListener('click', openSearch);
+search.querySelector('.search-close').addEventListener('click', () => search.close());
+search.addEventListener('close', () => {
+  const target = previousFocus?.isConnected && previousFocus.getClientRects().length ? previousFocus : searchTrigger;
+  target.focus({ preventScroll: true });
+});
+search.addEventListener('click', event => {
+  if (event.target !== search) return;
+  const bounds = search.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) search.close();
+});
+results.addEventListener('click', event => {
+  if (event.target.closest('a') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) search.close();
 });
 query.addEventListener('input', renderResults);
-summary.addEventListener('click', () => { if (!search.open) previousFocus = summary; });
+document.addEventListener('click', event => {
+  if (sections && !sections.contains(event.target)) sections.open = false;
+});
 document.addEventListener('keydown', event => {
-  if (event.defaultPrevented || document.querySelector('dialog[open]')) return;
-  if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k') {
+  if (event.defaultPrevented) return;
+  if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'k' && !document.querySelector('dialog[open]')) {
     event.preventDefault();
-    if (!search.open) {
-      previousFocus = document.activeElement;
-      search.open = true;
-    }
-    if (index) query.focus();
-    else summary.focus();
-  } else if (event.key === 'Escape' && search.open && search.contains(document.activeElement)) {
-    event.preventDefault();
-    search.open = false;
-    previousFocus.focus({ preventScroll: true });
+    openSearch();
+  } else if (event.key === 'Escape' && sections?.open) {
+    sections.open = false;
+    sections.querySelector('summary').focus();
   }
 });
