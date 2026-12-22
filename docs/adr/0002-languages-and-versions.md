@@ -20,6 +20,12 @@ Keep the product homepage outside version routing. Reserve version segments unde
 
 Switching language preserves the line. Switching version preserves the language. Keep the equivalent article when available. Otherwise explain the gap and offer the nearest available section. Scope navigation, internal documentation links and each search index to one language and line. Show selectors only for real choices.
 
+## Language selector (A)
+
+Place the language control between search and GitHub in the shared header. On desktop show a globe, the current language in its own script and a chevron. On mobile show the globe and EN or RU, opening a bottom sheet. List English and Русский and mark the active choice. Keep version selection separate and hidden while only Development exists.
+
+Use ordinary links to equivalent pages, including without JavaScript. The URL determines the language on direct entry, reload and history navigation. For example, link `/docs/concepts/` to `/ru/docs/concepts/` and back. Preserve a matching fragment when possible. A visitor sharing a link should never need browser storage to convey the language.
+
 ## Content and presentation
 
 Keep ongoing changes in `main` of the website repository. At release, tag a reviewed content snapshot and record the matching product revision, examples and reference inputs. Resolve snapshots to exact commits for builds. For a correction, pin a new reviewed revision without moving the original tag. Create a maintenance branch only when ongoing fixes justify it. Check affected lines and translations when correcting shared guidance.

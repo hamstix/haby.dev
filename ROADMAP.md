@@ -51,7 +51,7 @@ The [accepted build](https://github.com/hamstix/haby.dev/actions/runs/5083123541
 ### Languages and documentation versions
 
 - [x] Validate [ADR 0002](docs/adr/0002-languages-and-versions.md) with two private Git snapshots, English and Russian, isolated search and a shared template change ([#25](https://github.com/hamstix/haby.dev/issues/25)).
-- [ ] Add Russian content and localized navigation, interface and search. Track English revisions, show missing translations explicitly and verify Cyrillic on desktop and mobile. Keep Development as the only line until release.
+- [ ] [#27](https://github.com/hamstix/haby.dev/issues/27) After #24, implement the [approved language selector](docs/adr/0002-languages-and-versions.md#language-selector-a), Russian content and localized navigation, interface and search. Track English revisions, show missing translations explicitly and verify Cyrillic on desktop and mobile. Keep Development as the only line until release.
 
 ### W1b — First deployment and local development
 
