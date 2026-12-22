@@ -6,19 +6,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ $description }}">
   {{ if .Params.noindex }}<meta name="robots" content="noindex">{{ end }}
+  {{ if ne .Kind "404" }}
+    <link rel="canonical" href="{{ .Permalink }}">
+    {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+  {{ end }}
   <meta name="theme-color" content="#061920">
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ if eq .Kind "404" }}404 {{ i18n "page-not-found" }}{{ else if eq .Kind "taxonomy" }}{{ i18n (lower .Title) | default .Title }}{{ else }}{{ .Title }}{{ end }} | {{ site.Title }}{{ end }}</title>
   <link rel="icon" type="image/svg+xml" href="{{ "images/haby-mark.svg" | relURL }}">
   <link rel="preload" href="{{ "fonts/manrope-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ "fonts/jetbrains-mono-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{ if eq site.Language.Lang "ru" }}
+    <link rel="preload" href="{{ "fonts/manrope-cyrillic-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ "fonts/jetbrains-mono-cyrillic-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{ end }}
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  <script defer src="{{ "js/language.js" | relURL }}"></script>
   {{ if eq .Section "docs" }}<link rel="stylesheet" href="{{ "css/tutorial.css" | relURL }}">{{ end }}
   {{ if site.Home.OutputFormats.Get "json" }}<script defer src="{{ "js/search.js" | relURL }}"></script>{{ end }}
   {{ if eq .Section "docs" }}<script defer src="{{ "js/docs-navigation.js" | relURL }}"></script>{{ end }}
   {{ if or .Params.tutorial .Params.bindingReference }}<script defer src="{{ "js/tutorial.js" | relURL }}"></script>{{ end }}
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">{{ i18n "skip-to-content" }}</a>
   {{ partial "header.html" . }}
   <main id="main" class="wrap" tabindex="-1">
     {{ block "main" . }}{{ end }}

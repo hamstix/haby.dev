@@ -1,5 +1,5 @@
-<figure class="manifest-code" data-manifest-code>
-  <figcaption><code>{{- range $index, $segment := split .path "." -}}{{- if $index }}.<wbr>{{ end -}}{{- $segment -}}{{- end -}}</code><button type="button" class="manifest-copy" hidden>Copy</button></figcaption>
+<figure class="manifest-code" data-manifest-code data-copied="{{ i18n "copied" }}" data-copy-error="{{ i18n "copy-error" }}">
+  <figcaption><code>{{- range $index, $segment := split .path "." -}}{{- if $index }}.<wbr>{{ end -}}{{- $segment -}}{{- end -}}</code><button type="button" class="manifest-copy" hidden>{{ i18n "copy" }}</button></figcaption>
   <pre tabindex="0" aria-label="{{ .path }}"><code>{{- range $index, $line := split (replace .json "\r\n" "\n") "\n" -}}{{- if $index }}{{ "\n" }}{{ end -}}<span{{ if in $line "app-login" }} class="manifest-match"{{ end }}>{{ $line }}</span>{{- end -}}</code></pre>
   <span class="manifest-status" role="status"></span>
 </figure>

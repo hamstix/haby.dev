@@ -21,3 +21,9 @@ Open [localhost:1313](http://localhost:1313/). Run `npm run check` before submit
 4. Preview the page, run the checks and open a small pull request. Have another reader verify commands against the referenced product version.
 
 Haby owns executable contracts, CLI behavior, tests and architecture decisions. This site owns public explanations, navigation, tutorials and articles. Report product gaps upstream. Keep planned features out of current task instructions.
+
+## Translate a guide
+
+English is the source. Create the Russian article under the same relative path in `content/ru`. Preserve command lines, technical identifiers, source revisions, example bytes and the English heading anchors (explicit Markdown heading IDs in the Russian article). Use `{{< localized-link "/docs/concepts" "Основные понятия" >}}` for Russian links to documentation (add `"code"` as the third argument for code labels); when an article has no translation, the link explicitly identifies the English destination. Keep the shared strings in `i18n/en.yaml` and `i18n/ru.yaml` aligned.
+
+Record the Git blob ID of the reviewed English article in the Russian article's `englishSource` front matter. Obtain the ID with `git hash-object --path=content/en/docs/example.md content/en/docs/example.md` after reviewing the current English file. The site check reports missing translations and rejects stale source IDs. Update the translation and its ID together when English content changes. A page may remain English-only until its translation is ready.

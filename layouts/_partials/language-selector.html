@@ -1,0 +1,28 @@
+{{ $current := . }}
+{{ if gt (len hugo.Sites) 1 }}
+<details class="language-picker">
+  <summary aria-label="{{ i18n "language" }} · {{ site.Language.Label }}">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+    <span class="language-long">{{ site.Language.Label }}</span><span class="language-short">{{ upper site.Language.Lang }}</span>
+    <svg class="language-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
+  </summary>
+  <div class="language-menu">
+    <h2 id="language-title">{{ i18n "language" }}</h2>
+    <nav aria-labelledby="language-title">
+      {{ range hugo.Sites }}
+        {{ $translations := where $current.AllTranslations "Language.Lang" .Language.Lang }}
+        {{ with $translations }}{{ with index . 0 }}
+          {{ $anchors := .Fragments.Identifiers | append (slice "main") }}
+          {{ if .IsHome }}{{ $anchors = $anchors | append (slice "product-heading" "how" "manage" "why" "cases" "start") }}{{ end }}
+          {{ if eq .Path "/docs" }}{{ $anchors = $anchors | append (slice "goals-heading" "quick-heading") }}{{ end }}
+          {{ if .Params.tutorial }}{{ $anchors = $anchors | append (slice "manifest-api" "manifest-worker" "full-manifest") }}{{ end }}
+          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"{{ if eq .Language.Lang $current.Language.Lang }} aria-current="true"{{ end }} data-language-link data-anchors="{{ delimit $anchors " " }}"><small>{{ upper .Language.Lang }}</small> {{ .Language.Label }}{{ if eq .Language.Lang $current.Language.Lang }} <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 12 5 5L20 6"/></svg>{{ end }}</a>
+        {{ end }}{{ else }}
+          <p><span lang="{{ .Language.Lang }}">{{ .Language.Label }}</span> · {{ i18n "translation-missing" }} <a href="{{ $current.RelPermalink }}" lang="{{ $current.Language.Lang }}">{{ $current.Language.Label }} →</a></p>
+        {{ end }}
+      {{ end }}
+    </nav>
+    <button class="language-close" type="button" hidden>{{ i18n "close" }}</button>
+  </div>
+</details>
+{{ end }}

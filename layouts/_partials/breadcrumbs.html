@@ -1,4 +1,4 @@
-<nav aria-label="Breadcrumb" class="breadcrumbs">
+<nav aria-label="{{ i18n "breadcrumb" }}" class="breadcrumbs">
   <ol>
     {{ range .Ancestors.Reverse }}{{ if not .IsHome }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
     <li><span aria-current="page">{{ .Title }}</span></li>

@@ -1,0 +1,3 @@
+{{- if and (eq site.Language.Lang "ru") (not (site.GetPage (index (split . "#") 0))) -}}
+  {{ " " }}<span lang="en">(English)</span>
+{{- end -}}

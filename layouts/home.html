@@ -2,64 +2,64 @@
 <div class="product-home">
   <section class="product-hero" aria-labelledby="product-heading">
     <div class="wrap product-pitch">
-      <p class="product-status">Open source · Active development</p>
-      <h1 id="product-heading">Declare what <span>your app needs.</span></h1>
+      <p class="product-status">{{ i18n "open-source-active-development" }}</p>
+      <h1 id="product-heading">{{ i18n "declare-what" }} <span>{{ i18n "your-app-needs" }}</span></h1>
       {{ .Content }}
       <div class="product-actions">
-        <a class="product-button" href="#how">See how it works <span aria-hidden="true">↓</span></a>
-        <a href="{{ relref . "/docs/getting-started" }}">Read a manifest <span aria-hidden="true">→</span></a>
+        <a class="product-button" href="#how">{{ i18n "see-how-it-works" }} <span aria-hidden="true">↓</span></a>
+        <a href="{{ partial "localized-ref.html" (dict "path" "/docs/getting-started") }}">{{ i18n "read-a-manifest" }}{{ partial "localized-ref-note.html" "/docs/getting-started" }} <span aria-hidden="true">→</span></a>
       </div>
       <figure class="product-hero-art">
         <div class="product-orbits" aria-hidden="true"></div>
-        <img src="{{ "images/haby-house.webp" | relURL }}" width="1200" height="900" fetchpriority="high" alt="The Haby hamster in a house connected to a database, a key and configuration controls.">
+        <img src="{{ "images/haby-house.webp" | relURL }}" width="1200" height="900" fetchpriority="high" alt="{{ i18n "product-hero-art-alt" }}">
       </figure>
     </div>
   </section>
   <section id="how" class="product-section product-demo">
     <div class="wrap product-split">
       <div>
-        <p class="product-label">How it works</p>
-        <h2>One application.<br>Two environments.</h2>
-        <p>Imagine an Orders service that needs a PostgreSQL database and a dedicated login. The same application manifest can describe both development and staging. Each environment supplies its own settings.</p>
+        <p class="product-label">{{ i18n "how-it-works" }}</p>
+        <h2>{{ i18n "one-application" }}<br>{{ i18n "two-environments" }}</h2>
+        <p>{{ i18n "product-example-introduction" }}</p>
         <ol class="product-steps">
-          <li><strong>Declare</strong> the resources Orders needs.</li>
-          <li><strong>Review</strong> the plan for one environment.</li>
-          <li><strong>Commit and execute</strong> the plan, then verify the result.</li>
+          <li><strong>{{ i18n "declare" }}</strong>{{ i18n "the-resources-orders-needs" }}</li>
+          <li><strong>{{ i18n "review" }}</strong>{{ i18n "the-plan-for-one-environment" }}</li>
+          <li><strong>{{ i18n "commit-and-execute" }}</strong>{{ i18n "the-plan-then-verify-the-result" }}</li>
         </ol>
       </div>
       <figure class="product-example">
-        <figcaption><strong>Deployment example</strong><span>Illustration</span></figcaption>
+        <figcaption><strong>{{ i18n "deployment-example" }}</strong><span>{{ i18n "illustration" }}</span></figcaption>
         <div class="product-diagram">
-          <div class="product-diagram-root"><strong>Orders</strong><small>Application manifest</small></div>
+          <div class="product-diagram-root"><strong>Orders</strong><small>{{ i18n "application-manifest" }}</small></div>
           <svg class="product-wire" aria-hidden="true" viewBox="0 0 400 48" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M200 0v24H100v24M200 24h100v24"/><circle cx="200" cy="24" r="3" fill="currentColor"/></svg>
           <div class="product-targets">
-            <div><strong>Development</strong><dl><dt>Database</dt><dd><code>orders_dev</code></dd><dt>Log level</dt><dd><code>Debug</code></dd></dl></div>
-            <div><strong>Staging</strong><dl><dt>Database</dt><dd><code>orders_stage</code></dd><dt>Log level</dt><dd><code>Warning</code></dd></dl></div>
+            <div><strong>{{ i18n "development" }}</strong><dl><dt>{{ i18n "database" }}</dt><dd><code>orders_dev</code></dd><dt>{{ i18n "log-level" }}</dt><dd><code>Debug</code></dd></dl></div>
+            <div><strong>{{ i18n "staging" }}</strong><dl><dt>{{ i18n "database" }}</dt><dd><code>orders_stage</code></dd><dt>{{ i18n "log-level" }}</dt><dd><code>Warning</code></dd></dl></div>
           </div>
         </div>
-        <p class="product-example-note">Conceptual example. No live systems are connected.</p>
+        <p class="product-example-note">{{ i18n "product-example-note" }}</p>
       </figure>
     </div>
   </section>
   <section id="manage" class="product-section">
     <div class="wrap">
-      <div class="product-centered"><p class="product-label">What Haby manages</p><h2>Beyond the container</h2></div>
+      <div class="product-centered"><p class="product-label">{{ i18n "what-haby-manages" }}</p><h2>{{ i18n "beyond-the-container" }}</h2></div>
       <div class="product-features">
         <article>
           <svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
-          <h3>Resources</h3><p>Provision a PostgreSQL database or connect an existing resource to your application.</p>
+          <h3>{{ i18n "resources" }}</h3><p>{{ i18n "product-resources-description" }}</p>
         </article>
         <article>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 13a6 6 0 1 0-3-3L2 19v3h5v-3h3v-2zM17 7h.1"/></svg>
-          <h3>Credentials</h3><p>Give the application its own database login. Keep the password out of its manifest.</p>
+          <h3>{{ i18n "credentials" }}</h3><p>{{ i18n "product-credentials-description" }}</p>
         </article>
         <article>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h12m4 0h4M2 18h4m4 0h12"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="18" r="2"/></svg>
-          <h3>Configuration</h3><p>Combine shared profiles and application parameters into settings your service can read.</p>
+          <h3>{{ i18n "configuration" }}</h3><p>{{ i18n "product-configuration-description" }}</p>
         </article>
         <article>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>
-          <h3>Workloads</h3><p>Manage a Kubernetes Deployment, update its image and check whether the workload is ready.</p>
+          <h3>{{ i18n "workloads" }}</h3><p>{{ i18n "product-workloads-description" }}</p>
         </article>
       </div>
     </div>
@@ -72,54 +72,54 @@
         <span class="product-seal-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 13a6 6 0 1 0-3-3L2 19v3h5v-3h3v-2zM17 7h.1"/></svg></span>
         <span class="product-seal-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h12m4 0h4M2 18h4m4 0h12"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="18" r="2"/></svg></span>
       </div>
-      <p class="product-label">The story behind the name</p>
-      <h2>Why Haby?</h2>
-      <h3>Haby comes from <em>Hamster Habitat.</em></h3>
-      <p>Imagine a hamster telling you what it needs to live comfortably. A home, water, food and a wheel. Its habitat provides the rest.</p>
-      <p>Applications have needs too. A database, credentials, configuration and a place to run. With Haby, you describe those needs once and provide them in each environment.</p>
-      <strong>A habitat for your applications.</strong>
+      <p class="product-label">{{ i18n "the-story-behind-the-name" }}</p>
+      <h2>{{ i18n "why-haby" }}</h2>
+      <h3>{{ i18n "haby-comes-from" }} <em>Hamster Habitat.</em></h3>
+      <p>{{ i18n "product-name-story" }}</p>
+      <p>{{ i18n "product-name-application-description" }}</p>
+      <strong>{{ i18n "a-habitat-for-your-applications" }}</strong>
     </div>
   </section>
   <section id="cases" class="product-section">
     <div class="wrap product-split product-cases">
-      <div><p class="product-label">Use cases</p><h2>Where will<br>your app run?</h2></div>
+      <div><p class="product-label">{{ i18n "use-cases" }}</p><h2>{{ i18n "where-will" }}<br>{{ i18n "your-app-run" }}</h2></div>
       <div>
-        <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5v13H2ZM2 8h20M9 13h6"/></svg>Software delivery</summary><p>Ship one product to customers with different infrastructure. Connect an existing database at one site and provision a new one at another.</p></details>
-        <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Internal platforms</summary><p>Keep shared settings in profiles. Let teams set a timeout or log level for an environment and review which components are affected.</p></details>
-        <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19a5 5 0 0 1 0-10 7 7 0 0 1 13 1 4.6 4.6 0 0 1-1 9Z"/></svg>SaaS operations</summary><p>Update an installation's image, verify the rollout and check the service before moving on to the next installation.</p></details>
+        <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 8 5-5h10l5 5v13H2ZM2 8h20M9 13h6"/></svg>{{ i18n "software-delivery" }}</summary><p>{{ i18n "product-case-delivery-description" }}</p></details>
+        <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>{{ i18n "internal-platforms" }}</summary><p>{{ i18n "product-case-platform-description" }}</p></details>
+        <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19a5 5 0 0 1 0-10 7 7 0 0 1 13 1 4.6 4.6 0 0 1-1 9Z"/></svg>{{ i18n "saas-operations" }}</summary><p>{{ i18n "product-case-saas-description" }}</p></details>
       </div>
     </div>
   </section>
   <section id="start" class="product-section product-start">
     <div class="wrap">
       <div class="product-centered">
-        <p class="product-label">Get started</p><h2>Read your first manifest</h2>
-        <p>Follow two components to a shared resource. All you need is a browser.</p>
-        <a class="product-button" href="{{ relref . "/docs/getting-started" }}">Explore the example <span aria-hidden="true">→</span></a>
+        <p class="product-label">{{ i18n "get-started" }}</p><h2>{{ i18n "read-your-first-manifest" }}</h2>
+        <p>{{ i18n "product-get-started-description" }}</p>
+        <a class="product-button" href="{{ partial "localized-ref.html" (dict "path" "/docs/getting-started") }}">{{ i18n "explore-the-example" }}{{ partial "localized-ref-note.html" "/docs/getting-started" }} <span aria-hidden="true">→</span></a>
       </div>
       <details class="product-manifest">
-        <summary>View the pinned application manifest</summary>
-        <p>The API and worker both reference <code>app-login</code> and select the <code>main</code> configuration slot. The sample resource type illustrates the structure and requires a matching provider to deploy.</p>
+        <summary>{{ i18n "view-the-pinned-application-manifest" }}</summary>
+        <p>{{ i18n "product-manifest-intro" }}<code>app-login</code>{{ i18n "product-manifest-slot-connector" }}<code>main</code>{{ i18n "product-manifest-description" }}</p>
         {{ highlight (readFile "examples/application-with-configuration-slots.json") "json" "" }}
       </details>
-      <nav class="product-reading" aria-label="Continue reading">
-        <a href="{{ relref . "/docs/concepts#resource-and-binding" }}">Applications and resources <span aria-hidden="true">→</span></a>
-        <a href="{{ relref . "/docs/concepts#plan-and-generation" }}">From plan to Applied <span aria-hidden="true">→</span></a>
-        <a href="{{ relref . "/docs/tasks/local-configuration" }}">Local development <span aria-hidden="true">→</span></a>
-        <a href="{{ relref . "/docs" }}">Documentation <span aria-hidden="true">→</span></a>
+      <nav class="product-reading" aria-label="{{ i18n "continue-reading" }}">
+        <a href="{{ partial "localized-ref.html" (dict "path" "/docs/concepts#resource-and-binding") }}">{{ i18n "applications-and-resources" }}{{ partial "localized-ref-note.html" "/docs/concepts#resource-and-binding" }} <span aria-hidden="true">→</span></a>
+        <a href="{{ partial "localized-ref.html" (dict "path" "/docs/concepts#plan-and-generation") }}">{{ i18n "from-plan-to-applied" }}{{ partial "localized-ref-note.html" "/docs/concepts#plan-and-generation" }} <span aria-hidden="true">→</span></a>
+        <a href="{{ partial "localized-ref.html" (dict "path" "/docs/tasks/local-configuration") }}">{{ i18n "local-development" }}{{ partial "localized-ref-note.html" "/docs/tasks/local-configuration" }} <span aria-hidden="true">→</span></a>
+        <a href="{{ partial "localized-ref.html" (dict "path" "/docs") }}">{{ i18n "documentation" }}{{ partial "localized-ref-note.html" "/docs" }} <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </section>
   <section class="product-section product-source">
     <div class="wrap product-split">
       <div>
-        <p class="product-label">Open source · Apache 2.0</p>
-        <h2>Build Haby with us.</h2>
-        <p>Haby is in active development. Commands and contracts may change. A new development build may require a fresh catalog.</p>
+        <p class="product-label">{{ i18n "open-source-apache-2-0" }}</p>
+        <h2>{{ i18n "build-haby-with-us" }}</h2>
+        <p>{{ i18n "product-development-notice" }}</p>
       </div>
       <div class="product-actions">
-        <a class="product-button" href="https://github.com/hamstix/haby">View on GitHub <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/hamstix/haby/blob/main/CONTRIBUTING.md">Contribute <span aria-hidden="true">↗</span></a>
+        <a class="product-button" href="https://github.com/hamstix/haby">{{ i18n "view-on-github" }} <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/hamstix/haby/blob/main/CONTRIBUTING.md">{{ i18n "contribute" }} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>

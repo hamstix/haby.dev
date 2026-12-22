@@ -1,0 +1,2 @@
+{{- $path := .Get 0 -}}
+<a href="{{ partial "localized-ref.html" (dict "path" $path) }}"{{ if not (site.GetPage (index (split $path "#") 0)) }} hreflang="en"{{ end }}>{{ if eq (.Get 2) "code" }}<code>{{ .Get 1 }}</code>{{ else }}{{ .Get 1 }}{{ end }}{{ partial "localized-ref-note.html" $path }}</a>

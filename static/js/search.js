@@ -44,8 +44,8 @@ function renderResults() {
   const matches = terms.length ? rankPages(index, terms) :
     index.filter(page => page.suggestion).sort((a, b) => a.suggestion - b.suggestion);
   status.textContent = terms.length ?
-    (matches.length ? `${matches.length} result${matches.length === 1 ? '' : 's'}.` : 'No results. Try another term.') :
-    'Start with these pages.';
+    (matches.length ? (matches.length === 1 ? search.dataset.result : search.dataset.results).replace("{count}", matches.length) : search.dataset.empty) :
+    search.dataset.suggestions;
   for (const page of matches) {
     const item = document.createElement('li');
     const link = document.createElement('a');
@@ -76,13 +76,13 @@ async function openSearch() {
   query.focus();
   query.select();
   if (!index) {
-    status.textContent = 'Loading documentation index…';
+    status.textContent = search.dataset.loading;
     try {
       loading ??= loadIndex();
       index = await loading;
     } catch {
       loading = undefined;
-      status.textContent = 'Search is unavailable. Use the Docs link to browse the documentation.';
+      status.textContent = search.dataset.error;
       return;
     }
   }
@@ -91,6 +91,12 @@ async function openSearch() {
 
 searchTrigger.addEventListener('click', openSearch);
 search.querySelector('.search-close').addEventListener('click', () => search.close());
+search.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    search.close();
+  }
+});
 search.addEventListener('close', () => {
   const target = previousFocus?.isConnected && previousFocus.getClientRects().length ? previousFocus : searchTrigger;
   target.focus({ preventScroll: true });

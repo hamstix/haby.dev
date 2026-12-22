@@ -31,9 +31,9 @@ for (const figure of document.querySelectorAll('[data-manifest-code]')) {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(code.textContent);
-      status.textContent = 'Copied.';
+      status.textContent = figure.dataset.copied;
     } catch {
-      status.textContent = 'Copy unavailable. Select the text to copy manually.';
+      status.textContent = figure.dataset.copyError;
     }
   });
 }
